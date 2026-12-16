@@ -360,6 +360,7 @@ input[type=range]{width:100%;height:36px;padding:0;border:0;background:transpare
 .alur .row.terpilih .pm:not(.dipilih){filter:grayscale(1) brightness(.65);transform:scale(.92);opacity:.7}
 .alur .row .pm.dipilih::after{content:"✓ Dipilih";position:absolute;z-index:2;top:-14px;right:-14px;padding:6px 16px;border:4px solid #3b1d0e;border-radius:30px;background:#5fd13a;color:#fff;font-size:20px;font-weight:900;text-shadow:0 2px 0 #3b1d0e}
 .alur .row.terpilih .pm.dipilih{filter:none;opacity:1}
+.uji{display:flex;flex-direction:column;gap:10px}.uji h3{margin:0}.uji p{margin:0}.ujo{text-align:left;padding:12px 16px;border:3px solid #3b1d0e;border-radius:16px;background:#fff;color:#3b1d0e;font-family:inherit;font-weight:700;font-size:19px;cursor:pointer}.ujo:focus-visible{outline:4px solid #139aab}@media(hover:hover){.ujo:hover{background:#ffe07a}}.ujo:active{background:#ffe07a}
 </style>
 </head>
 <body>
@@ -579,6 +580,21 @@ Au.setMusic=function(on){this.on=on;if(this.ctx&&this.ctx.state==='suspended')th
 LAGU.onerror=()=>{GAGAL[laguKini]=1;Au.lagu()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)LAGU.pause();else if(laguKini&&Au.on)Au.lagu()});
 
+/* ------------------------- pretest & posttest: 9 soal kasus, satu per TP ------------------------- */
+const SOAL=[["Bu Sari ingin memulai usaha. Mana yang paling menunjukkan adanya peluang usaha?", ["Banyak pekerja kesulitan mendapat sarapan sebelum berangkat", "Bu Sari punya modal yang belum terpakai", "Temannya di kota sukses berjualan kopi", "Ada kios kosong yang sewanya murah"]], ["Di sebuah desa wisata, sampah cangkang kerang menumpuk dan wisatawan sulit mencari oleh-oleh. Langkah pertama yang paling tepat?", ["Menanyai wisatawan dan warga tentang kebutuhan mereka", "Langsung memproduksi gantungan kunci sebanyak mungkin", "Menyewa toko besar di dekat dermaga", "Meniru produk yang sedang laris di internet"]], ["Dalam Lean Canvas, kalimat “pelajar sekolah dan pemilik warung di sekitar desa” termasuk bagian apa?", ["Segmen pelanggan", "Saluran pemasaran", "Solusi", "Arus pendapatan"]], ["Modal Rp200.000. Bahan segar cepat rusak jika tidak habis. Perkiraan penjualan 40 porsi. Keputusan paling tepat?", ["Membeli bahan untuk sekitar 40 porsi dan memeriksa mutunya", "Membeli untuk 100 porsi agar mendapat harga grosir", "Membeli bahan termurah walau sudah agak layu", "Menghabiskan seluruh modal untuk peralatan baru"]], ["Keripik ikan buatan siswa enak tetapi kurang dikenal. Sasarannya wisatawan. Promosi mana yang paling tepat?", ["Tester dan kemasan menarik di lapak dekat dermaga", "Poster di dalam rumah produksi", "Potongan harga 90% setiap hari", "Iklan yang menyebut keripik bisa menyembuhkan penyakit"]], ["Penjualan hari ini Rp300.000. Biaya bahan Rp150.000, kemasan Rp30.000, listrik Rp20.000. Berapa labanya?", ["Rp100.000", "Rp300.000", "Rp150.000", "Rp120.000"]], ["Sebagian stok kue hampir kedaluwarsa. Tindakan yang bertanggung jawab?", ["Tidak menjual yang sudah tidak layak dan mengurangi produksi berikutnya", "Mengganti label tanggal agar tetap bisa dijual", "Mencampurnya dengan kue baru tanpa memberi tahu", "Menjualnya murah kepada anak-anak"]], ["Musim hujan sering membuat pembeli sepi. Cara mengurangi risiko yang paling tepat?", ["Menyiapkan layanan pesan antar dan mengatur jumlah produksi", "Menaikkan harga dua kali lipat saat hujan", "Menambah produksi agar stok selalu banyak", "Menunggu sampai cuaca membaik tanpa rencana"]], ["Dua anggota tim berbeda pendapat soal harga. Tindakan yang mencerminkan budaya kerja yang baik?", ["Berdiskusi memakai data biaya dan pembeli, lalu menyepakati bersama", "Ketua langsung memutuskan tanpa mendengar anggota", "Masing-masing menjual dengan harga sendiri", "Menghindari pembahasan agar tidak bertengkar"]]];
+let ujiJalan=null;
+function ujian(jenis){const a=cur();if(!a||a[jenis])return;
+ if(!ujiJalan||ujiJalan.id!==a.id||ujiJalan.jenis!==jenis)ujiJalan={id:a.id,jenis:jenis,no:0,hasil:[],acak:SOAL.map(x=>x[1].map((t,i)=>[Math.random(),i]).sort((m,n)=>m[0]-n[0]).map(v=>v[1]))};
+ const u=ujiJalan,nama=jenis==='pretest'?'Pretest':'Posttest',q=SOAL[u.no];
+ openModal(nama+' · Soal '+(u.no+1)+' dari '+SOAL.length,`<div class="uji"><p class="muted">${jenis==='pretest'?'Jawab sebisamu sebelum bermain. Hasilnya tidak mengurangi skor gim.':'Jawab berdasarkan pengalamanmu selama bermain.'}</p><h3>${esc(q[0])}</h3>${u.acak[u.no].map(i=>`<button class="ujo" data-i="${i}">${esc(q[1][i])}</button>`).join('')}</div>`,m=>m.querySelectorAll('.ujo').forEach(b=>b.onclick=()=>{
+  u.hasil.push(b.dataset.i==='0'?1:0);u.no++;
+  if(u.no<SOAL.length){closeModal();ujian(jenis);return}
+  const benar=u.hasil.reduce((x,y)=>x+y,0);a[jenis]={benar:benar,ts:Date.now()};ujiJalan=null;
+  ev(0,jenis,JSON.stringify({benar:benar,dari:SOAL.length,per_tp:u.hasil.join(''),sesudah_misi:Object.keys(a.prog.done||{}).length}));save();closeModal();
+  openModal(nama+' selesai',jenis==='pretest'?'<p>Jawabanmu tersimpan. Selamat bermain!</p>':`<p>Pretest: <b>${a.pretest?a.pretest.benar:'-'}/9</b></p><p>Posttest: <b>${benar}/9</b></p>`)}))}
+setInterval(()=>{const a=cur();if(mode!=='game'||!a||G.lock||anyOverlay())return;
+ if(!a.pretest)ujian('pretest');else if(!a.posttest&&a.prog.peluang&&[1,3,4,5,6,7,8,9].every(n=>a.prog.done['L'+n]))ujian('posttest')},1500);
+
 /* ------------------------- layar penuh, skala 16:9 ------------------------- */
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d');
 let S=1,Q=1;
@@ -710,8 +726,8 @@ function openSettings(){const ac=cur();openModal('Pengaturan',`<div class="list"
  const kb=m.querySelector('#sKelOk');if(kb)kb.onclick=()=>{ac.kelas=m.querySelector('#sKel').value.trim().toUpperCase();save();setNet();toast('Kode kelas disimpan');trySync()};
  m.querySelector('#sM').onclick=()=>{toggleMusic();openSettings()};m.querySelector('#sF').onclick=()=>{toggleFS();setTimeout(openSettings,400)};
  m.querySelector('#sR').onclick=()=>{if(confirm('Semua akun, progres, dan PIN guru di perangkat ini akan dihapus. Lanjutkan?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}})}
-function openPause(){G.lock=true;openModal('Jeda',`<div class="list"><button class="card" id="pR"><span class="nm">Lanjutkan bermain</span></button>${G.team?'<button class="card" id="pT"><span class="nm">Tim dan peran</span></button>':''}<button class="card" id="pS"><span class="nm">Pengaturan</span></button><button class="card" id="pL"><span class="nm">Papan peringkat</span></button><button class="card" id="pQ"><span class="nm">Simpan dan keluar ke menu</span></button></div>`,m=>{
- m.querySelector('#pR').onclick=closeModal;const pt=m.querySelector('#pT');if(pt)pt.onclick=()=>openTeam(()=>{updateHUD();toast('Peranmu: '+cur().tim.peran)});m.querySelector('#pS').onclick=openSettings;m.querySelector('#pL').onclick=openBoard;m.querySelector('#pQ').onclick=()=>{closeModal();exitGame()}});
+function openPause(){G.lock=true;openModal('Jeda',`<div class="list"><button class="card" id="pR"><span class="nm">Lanjutkan bermain</span></button>${G.team?'<button class="card" id="pT"><span class="nm">Tim dan peran</span></button>':''}<button class="card" id="pS"><span class="nm">Pengaturan</span></button><button class="card" id="pL"><span class="nm">Papan peringkat</span></button>${cur().pretest&&!cur().posttest?'<button class="card" id="pU"><span class="nm">Posttest (kerjakan jika diminta guru)</span></button>':''}<button class="card" id="pQ"><span class="nm">Simpan dan keluar ke menu</span></button></div>`,m=>{
+ m.querySelector('#pR').onclick=closeModal;const pu=m.querySelector('#pU');if(pu)pu.onclick=()=>{closeModal();ujian('posttest')};const pt=m.querySelector('#pT');if(pt)pt.onclick=()=>openTeam(()=>{updateHUD();toast('Peranmu: '+cur().tim.peran)});m.querySelector('#pS').onclick=openSettings;m.querySelector('#pL').onclick=openBoard;m.querySelector('#pQ').onclick=()=>{closeModal();exitGame()}});
  onModalClose=()=>{G.lock=false}}
 
 /* ------------------------- papan peringkat ------------------------- */
