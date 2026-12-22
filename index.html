@@ -1038,6 +1038,21 @@ setInterval(()=>{const x=Au.ctx;if(!x||x.state!=='running')return;if(!ALAM)alamS
  if(!hidup||hujan())return;
  if(malam()){if(Math.random()<.5)for(let i=0;i<3;i++)Au.tone(4200,now+i*.07,.04,'sine',.025,x.destination)}
  else if(Math.random()<.07){const f=2200+Math.random()*1400;for(let i=0;i<3;i++)Au.tone(f+i*260,now+i*.11,.08,'sine',.05,x.destination)}},300);
+function gelembung(c,x,y,r,isi,warna){c.beginPath();c.moveTo(x-r*.55,y+r*.6);c.lineTo(x,y+r*1.55);c.lineTo(x+r*.55,y+r*.6);c.closePath();c.arc(x,y,r,0,Math.PI*2);
+ c.lineJoin='round';c.strokeStyle='#3b1f10';c.lineWidth=8;c.stroke();c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.fillStyle=warna;c.fill();
+ c.fillStyle='#fff';c.font='900 '+Math.round(r*1.4)+'px "Trebuchet MS",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(isi,x,y+1)}
+function penanda(c,cx,cy,ob){const a=cur(),t=G.t,k=S<.75?1.35:1,diam=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!ob||!ob.pt)return;const p=ob.pt,px=p.x-cx,py=p.y-cy;c.save();
+ if(a&&a.prog.done.L1&&a.prog.masalah.length<3)G.npcs.forEach(n=>{if(n.mas&&!a.prog.masalah.includes(n.mas)&&Math.hypot(n.x-p.x,n.y-p.y)>4)gelembung(c,n.x-cx,n.y-cy-96,11*k,'?','#2b8fc0')});
+ if(px>-20&&px<W+20&&py>0&&py<H+40){const d=diam?0:(t*.9)%1;
+  c.strokeStyle='#fff';c.lineWidth=6;c.beginPath();c.ellipse(px,py+4,22,9,0,0,7);c.stroke();c.strokeStyle='#ff4d2e';c.lineWidth=3;c.stroke();
+  c.globalAlpha=1-d;c.lineWidth=4;c.beginPath();c.ellipse(px,py+4,22+d*26,9+d*11,0,0,7);c.stroke();c.globalAlpha=1;
+  gelembung(c,px,py-(p.up||50)-34*k+(diam?0:Math.sin(t*5)*6),18*k,'!','#ff4d2e')}
+ else{const ang=Math.atan2(p.y-cy-H/2,p.x-cx-W/2),ex=clamp(W/2+Math.cos(ang)*W,70*k,W-70*k),ey=clamp(H/2+Math.sin(ang)*H,140,H-90);
+  const tuju=G.npcs.find(n=>Math.hypot(n.x-p.x,n.y-p.y)<4),gd=BLD.find(b=>p.x>=b.x*TS&&p.x<=(b.x+b.w)*TS&&Math.abs(p.y-(b.y+b.h)*TS)<80),label=(tuju?tuju.name:gd?gd.name:'Tujuan')+' · '+Math.round(Math.hypot(p.x-G.x,p.y-G.y)/TS)+' m';
+  c.save();c.translate(ex,ey);c.rotate(ang);c.beginPath();c.moveTo(46*k,0);c.lineTo(22*k,-14*k);c.lineTo(22*k,14*k);c.closePath();c.strokeStyle='#fff';c.lineWidth=6;c.stroke();c.fillStyle='#ff4d2e';c.fill();c.restore();
+  gelembung(c,ex,ey,18*k,'!','#ff4d2e');
+  c.font='900 '+Math.round(14*k)+'px "Trebuchet MS",system-ui,sans-serif';c.lineWidth=5;c.strokeStyle='#3b1f10';const ly=ey+44*k;c.strokeText(label,ex,ly);c.fillStyle='#fff';c.fillText(label,ex,ly)}
+ c.restore()}
 function drawGame(){const c=ctx,cx=Math.round(G.cam.x),cy=Math.round(G.cam.y),t=G.t;c.imageSmoothingEnabled=false;
  c.drawImage(mapCv,cx,cy,W,H,0,0,W,H);
  // ombak
@@ -1058,12 +1073,10 @@ function drawGame(){const c=ctx,cx=Math.round(G.cam.x),cy=Math.round(G.cam.y),t=
  c.font='800 '+(S<.75?21:13)+'px "Trebuchet MS",system-ui,sans-serif';c.textAlign='center';c.textBaseline='alphabetic';
  for(const n of G.npcs){if(Math.hypot(n.x-G.x,n.y-G.y)<110){c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText(n.name,n.x-cx,n.y-cy-62);c.fillStyle='#fff';c.fillText(n.name,n.x-cx,n.y-cy-62)}}
  if(a){c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText(a.nama,G.x-cx,G.y-cy-62);c.fillStyle='#ffd45e';c.fillText(a.nama,G.x-cx,G.y-cy-62)}
- // penanda tujuan
- if(ob&&ob.pt){const px=ob.pt.x-cx,py=ob.pt.y-cy-(ob.pt.up||50)+Math.sin(t*4)*5;
-  if(px>-40&&px<W+40&&py>-40&&py<H+40){c.fillStyle='#ffd45e';c.strokeStyle='#8a4f00';c.lineWidth=3;c.beginPath();c.moveTo(px,py+14);c.lineTo(px-12,py-6);c.lineTo(px+12,py-6);c.closePath();c.fill();c.stroke()}
-  else{const ang=Math.atan2(ob.pt.y-G.y,ob.pt.x-G.x),ex=clamp(W/2+Math.cos(ang)*(W/2-40),40,W-40),ey=clamp(H/2+Math.sin(ang)*(H/2-60),90,H-40);c.save();c.translate(ex,ey);c.rotate(ang);c.fillStyle='#ffd45e';c.strokeStyle='#8a4f00';c.lineWidth=3;c.beginPath();c.moveTo(16,0);c.lineTo(-10,-12);c.lineTo(-10,12);c.closePath();c.fill();c.stroke();c.restore()}}
  // vinyet halus
  const g=c.createRadialGradient(W/2,H/2,H*.55,W/2,H/2,H*1.0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,10,20,.28)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ // penanda tujuan
+ penanda(c,cx,cy,ob);
  updateObj(ob)}
 let lastObj='';
 function objective(){const a=cur();if(!a)return null;const p=a.prog,k=G.npcs.find(n=>n.id==='kades'),pas=POI.find(q=>q.id==='pasar'),tk=POI.find(q=>q.id==='toko');
