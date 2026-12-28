@@ -429,6 +429,100 @@ body:has(#dlg.on) :is(#hud,#joy,#act,#prompt){visibility:hidden}
 #obj.baru{animation:misi .35s ease-out}
 @keyframes misi{from{transform:translateX(-24px);opacity:0}}
 .hp #hud .top .pill{height:60px}.hp .pill small,.hp .pill em{display:none}.hp #obj{top:112px;width:340px}
+.lct{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
+.lct button{padding:4px 2px;border:3px solid #b9c6cc;border-radius:12px;background:#fff;color:#13232c;font:700 12px "Trebuchet MS",sans-serif;cursor:pointer;overflow:hidden}
+.lct i{display:block;font-style:normal;font-size:20px}
+.lct .isi{background:#d9f2c4;border-color:#4caf37}.lct .salah{background:#ffd9d2;border-color:#e0432b}.lct .kini{border-color:#3b1f10;box-shadow:0 0 0 3px #ffc83d}
+.lcq{display:flex;gap:12px;align-items:center;margin-bottom:10px}.lcq img{width:80px;height:80px;object-fit:contain}
+.lcq p{margin:0;padding:10px 16px;background:#fff;border:3px solid #3b1f10;border-radius:16px;font-size:18px}
+.lco{display:grid;gap:10px}.lco .lcc{font-size:17px;padding:14px;text-align:left}
+.papan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px;border-radius:18px;background:#b9814a;border:8px solid #6b3f1d}
+.nota{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:120px;padding:14px;border:0;background:#fff3a8;color:#2b1a0c;font:15px "Trebuchet MS",sans-serif;box-shadow:0 6px 8px #0005;rotate:-1.5deg;cursor:pointer;animation:tempel .35s var(--d) backwards}
+.nota:nth-child(2n){rotate:1.5deg;background:#c9efff}.nota:nth-child(3n){background:#ffd3e2}
+.nota:disabled{cursor:default;opacity:1}.nota small{color:#a11d0d;font-weight:700}
+.nota em{position:absolute;right:-8px;top:-10px;width:34px;height:34px;border-radius:50%;background:#2e9b3a;color:#fff;font:900 20px/34px sans-serif;text-align:center;border:3px solid #fff}
+.nota.bad em{background:#d8321f}
+@keyframes tempel{from{transform:scale(1.4);opacity:0}}
+@media (max-width:600px){.papan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#dTx mark{background:none;color:inherit}
+#dTx mark.ist{color:#b4441f;background:#ffe58a;border-radius:4px}
+#dTx mark.tmp{color:#0b6e99}
+#dTx mark.pen{color:#b4235a}
+.kms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.kms div{padding:10px 14px;background:#fff;color:#13232c;border:3px solid #ffc83d;border-radius:14px}
+.kms b{color:#b4441f}.kms p{margin:4px 0 0;font-size:14px}
+.kms .kunci{border-color:#b9c6cc;opacity:.6}
+.hasil{margin-bottom:12px;padding:10px 14px;border-radius:14px;border:4px solid #3b1f10;color:#fff;text-align:center;font-size:24px;font-weight:900}
+.hasil span{display:block;font-size:15px;font-weight:700}
+.hasil.gagal{background:#d8321f;animation:goyang .5s}.hasil.lolos{background:#2e9b3a}
+.papan.ulang .nota.ok{filter:grayscale(.7);opacity:.55}
+.papan.ulang .nota.bad{background:#fff;outline:5px solid #d8321f;animation:goyang .5s .3s,denyut 1.2s 1s infinite}
+.nota u{margin-top:auto;align-self:flex-start;text-decoration:none;background:#d8321f;color:#fff;font-weight:700;padding:4px 10px;border-radius:8px}
+@keyframes goyang{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
+@keyframes denyut{50%{outline-color:#ffb400}}
+#hud .top [data-tip]{pointer-events:auto;cursor:pointer;position:relative;transition:translate .15s,border-color .15s}
+#hud .top [data-tip]:is(:hover,:focus-visible){translate:0 -2px;border-color:#ffc83d}
+#hud .top{z-index:20}
+#hud .top #hName{display:inline-flex;align-items:center;gap:8px;padding-left:4px;border-radius:99px}
+.pill i.ava{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #ffc83d;background-color:var(--hc);background-repeat:no-repeat;background-size:248px 528px}
+.hp #hud .top #hName{display:inline-flex;padding:0 4px}.hp #hName span{display:none}
+#obj.kecil{width:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#obj.kecil header{margin:0}#obj.kecil header span{margin:0;transform:none;display:block;padding:6px 16px}
+#obj.kecil header span::after{content:' ▾'}#obj.kecil header em{display:none}
+@media (hover:hover){#hud .top [data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;top:calc(100% + 12px);left:50%;translate:-50% 0;white-space:nowrap;z-index:9;padding:6px 12px;border-radius:10px;background:#fff7e6;color:#13232c;border:3px solid #3b1f10;font:700 14px "Trebuchet MS",sans-serif}
+#hud .top .ib[data-tip]:is(:hover,:focus-visible)::after{left:auto;right:0;translate:none}
+#hud .top #hName:is(:hover,:focus-visible)::after{left:0;translate:none}}
+.pkartu{display:flex;align-items:center;gap:14px;width:100%;padding:10px 16px;border:4px solid #3b1f10;border-radius:18px;background:linear-gradient(90deg,#10394b,#1d6f86);color:#fff;text-align:left;cursor:pointer;font-family:"Trebuchet MS",sans-serif}
+.pkartu .hpic{width:64px}.pkartu b{display:block;font-size:22px}.pkartu small{font-size:14px;color:#ffd45e}.pkartu em{margin-left:auto;font-style:normal;font-weight:700}
+.ubins{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.ubin{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:4px solid #3b1f10;border-radius:18px;background:#fff;color:#13232c;box-shadow:0 5px 0 #3b1f10;font:900 16px "Trebuchet MS",sans-serif;cursor:pointer}
+.ubin:active{translate:0 4px;box-shadow:0 1px 0 #3b1f10}.ubin:hover{background:#fff0c2}
+.ubin i{font-style:normal;font-size:34px}.ubin small{font-size:11px;font-weight:400}
+.ubin.lanjut{flex-direction:row;justify-content:center;width:100%;margin:12px 0 16px;background:linear-gradient(#ffe070,#ffbd2e);font-size:22px}.ubin.lanjut i{font-size:22px}
+.ubin.keluar{background:#ffd9d2}
+.prof{display:flex;flex-wrap:wrap;gap:16px}
+.pfoto{flex:1 1 180px;display:flex;flex-direction:column;align-items:center;padding:10px;border:4px solid #3b1f10;border-radius:18px;background:radial-gradient(circle,#fff 10%,var(--hc))}
+.pfoto canvas{width:100%;max-width:190px;aspect-ratio:15/16}.pfoto b{font-size:22px;color:#13232c}
+.pinfo{flex:2 1 280px}.pstat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pstat div{padding:8px 12px;border-radius:14px;background:#10394b;color:#fff}.pstat small{display:block;opacity:.8}.pstat b{font-size:20px;color:#ffd45e}
+.gtabs{margin-bottom:8px}
+.gorder{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.gorder b{margin-right:auto;font-size:18px}
+.gorder span{padding:5px 12px;border-radius:99px;background:#10394b;color:#fff;font-weight:700}
+.gscene{position:relative;display:flex;align-items:flex-end;gap:16px;height:110px;padding:0 14px 6px;border:4px solid #3b1f10;border-radius:18px;overflow:hidden;background:linear-gradient(#bfe6ff 55%,#b9814a 55%)}
+.gscene.malam{background:linear-gradient(#24365f 55%,#6e4c31 55%)}
+.gkru{display:flex}.gkru .hpic{width:70px;animation:napas 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.gtumpuk{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;max-width:200px}.gtumpuk i{font-style:normal;font-size:30px;animation:tempel .25s}
+.gtruk{margin-left:auto;font-size:44px;scale:-1 1;animation:goyang 1.2s infinite}
+.glangit{position:absolute;top:6px;right:12px;font-size:30px}
+.gmeter{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.gmeter div{padding:8px 12px;border-radius:14px;border:3px solid #2e9b3a;background:#e6f6df;color:#13232c}
+.gmeter .kurang{border-color:#d8321f;background:#ffe0da}
+.gmeter span{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}.gmeter b{font-size:20px}
+.gmeter em{display:block;height:12px;margin-top:4px;border-radius:6px;background:#0002;overflow:hidden}
+.gmeter u{display:block;height:100%;background:#2e9b3a;transition:width .3s}.gmeter .kurang u{background:#d8321f}
+.gmeter p{grid-column:1/-1;margin:0;color:#a11d0d;font-weight:700}
+.gctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 14px}.gctl h4{margin:0 0 4px;font-size:15px}
+.gpick{display:flex;gap:6px}
+.gpick button{flex:1;display:flex;flex-direction:column;align-items:center;padding:5px 2px;border:3px solid #b9c6cc;border-radius:12px;background:#fff;color:#13232c;font:700 14px "Trebuchet MS",sans-serif;cursor:pointer}
+.gpick button.on{border-color:#3b1f10;background:#ffe9a3;box-shadow:0 0 0 3px #ffc83d}.gpick button:disabled{opacity:.4}
+.gpick i{font-style:normal;font-size:20px;white-space:nowrap}.gpick small{font-size:11px;font-weight:400}
+.gqty{display:flex;gap:8px;align-items:center;height:52px}.gqty input{flex:1;min-width:0}
+.gqty button{width:40px;height:40px;border-radius:50%;border:3px solid #3b1f10;background:#ffc83d;font:900 22px sans-serif;cursor:pointer}
+.gdet{margin-top:8px}.gdet summary{cursor:pointer;font-weight:700}
+.grun{position:sticky;bottom:0;display:block;margin:8px auto 0;z-index:2}
+.pesta{position:relative;overflow:hidden;text-align:center;padding:12px;border-radius:18px;border:4px solid #3b1f10;color:#fff}
+.pesta.menang{background:radial-gradient(circle at 50% 30%,#fff3b0,#2e9b3a 75%)}.pesta.kalah{background:linear-gradient(#7b8794,#4a5560);animation:goyang .5s}
+.pesta h2{position:relative;margin:0;font-size:30px;text-shadow:0 3px 0 #3b1f10,2px 0 0 #3b1f10,-2px 0 0 #3b1f10,0 -2px 0 #3b1f10}
+.bintang i{display:inline-block;font-style:normal;font-size:64px;line-height:1.1;margin:0 6px;color:#0005;animation:muncul .45s backwards}
+.bintang i.isi{color:#ffd12e;text-shadow:0 4px 0 #a86a00}
+.tim{display:flex;justify-content:center}.tim .hpic{width:76px;animation:napas 2.4s ease-in-out infinite}
+.menang .tim .hpic{animation:lompat .7s ease-in-out infinite alternate}.kalah .tim .hpic{filter:grayscale(.6)}
+.hangka{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.hangka span{padding:5px 14px;border-radius:99px;background:#10394b;font-weight:700}
+.konfeti u{position:absolute;top:-14px;width:8px;height:14px;animation:jatuh 2.2s linear 2 both}
+@keyframes jatuh{to{translate:30px 360px;rotate:720deg}}
+@keyframes muncul{from{scale:2.6;opacity:0;rotate:-60deg}}
+@keyframes lompat{to{translate:0 -14px}}
+@media (prefers-reduced-motion:reduce){.konfeti{display:none}.menang .tim .hpic,.bintang i{animation:none}}
 </style>
 </head>
 <body>
@@ -497,6 +591,7 @@ body:has(#dlg.on) :is(#hud,#joy,#act,#prompt){visibility:hidden}
       <span class="pill" id="hDmp"></span>
       <span class="pill" id="hTp"></span>
       <span class="sp"></span>
+      <button class="ib" id="gKamus" aria-label="Kamus istilah" title="Kamus istilah" style="font-size:24px">📖</button>
       <button class="ib" id="gMusic" aria-label="Musik"></button>
       <button class="ib" id="gFs" aria-label="Layar penuh"></button>
       <button class="ib" id="gPause" aria-label="Jeda"></button>
@@ -627,7 +722,17 @@ const Au={ctx:null,mg:null,sg:null,timer:null,step:0,nt:0,on:true,
    if(mel[bar][i])this.tone(fr(mel[bar][i]),this.nt,.42,'sine',.16,this.mg);
    if(i===0||i===4)this.tone(fr(bass[bar]),this.nt,.7,'sine',.38,this.mg);
    this.nt+=sp;this.step++}},
- sfx(n){if(!this.ctx)return;const c=this.ctx,t=c.currentTime,d=this.sg;
+ desis(t,dur,v,f,f2){const c=this.ctx,b=c.createBuffer(1,c.sampleRate*dur|0,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);
+  const s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=b;q.type='bandpass';q.frequency.setValueAtTime(f,t);q.frequency.linearRampToValueAtTime(f2||f,t+dur);g.gain.value=v;s.connect(q);q.connect(g);g.connect(this.sg);s.start(t)},
+ sfx(n){if(!this.ctx)return;const c=this.ctx,t=c.currentTime,d=this.sg,nada=(f,w,p,ty,v)=>this.tone(f,t+w,p,ty||'square',v||.12,d);
+  if(n==='win'){[523,659,784,1047].forEach((f,i)=>nada(f,i*.11,.18));[523,659,784,1047].forEach(f=>nada(f,.48,.7,'triangle',.1));return}
+  if(n==='lose'){[392,370,349].forEach((f,i)=>nada(f,i*.22,.22,'sawtooth',.1));nada(262,.66,.6,'sawtooth',.12);return}
+  if(n==='door'){this.desis(t,.09,.5,900);nada(150,.02,.3,'sawtooth',.07);nada(190,.14,.25,'sawtooth',.05);this.desis(t+.38,.07,.6,300);return}
+  if(n==='buka'){this.desis(t,.18,.18,500,2400);return}
+  if(n==='tempel'){[0,1,2,3,4,5].forEach(i=>this.desis(t+i*.12+.2,.05,.4,1800));return}
+  if(n==='langkah'){this.desis(t,.05,.12,420);return}
+  if(n==='kamus'){[1319,1568,2093].forEach((f,i)=>nada(f,i*.07,.2,'sine',.14));return}
+  if(n==='blip'||n==='blipKu'){nada((n==='blip'?300:520)+Math.random()*90,0,.045,'square',.05);return}
   if(n==='click'){this.tone(660,t,.07,'square',.12,d)}
   else if(n==='ok'){this.tone(660,t,.09,'square',.12,d);this.tone(880,t+.08,.12,'square',.12,d)}
   else if(n==='coin'){this.tone(988,t,.08,'square',.12,d);this.tone(1319,t+.07,.22,'square',.12,d)}
@@ -654,14 +759,14 @@ let ujiJalan=null;
 function ujian(jenis){const a=cur();if(!a||a[jenis])return;
  if(!ujiJalan||ujiJalan.id!==a.id||ujiJalan.jenis!==jenis)ujiJalan={id:a.id,jenis:jenis,no:0,hasil:[],acak:SOAL.map(x=>x[1].map((t,i)=>[Math.random(),i]).sort((m,n)=>m[0]-n[0]).map(v=>v[1]))};
  const u=ujiJalan,nama=jenis==='pretest'?'Pretest':'Posttest',q=SOAL[u.no];
- openModal(nama+' · Soal '+(u.no+1)+' dari '+SOAL.length,`<div class="uji"><p class="muted">${jenis==='pretest'?'Jawab sebisamu sebelum bermain. Hasilnya tidak mengurangi skor gim.':'Jawab berdasarkan pengalamanmu selama bermain.'}</p><h3>${esc(q[0])}</h3>${u.acak[u.no].map(i=>`<button class="ujo" data-i="${i}">${esc(q[1][i])}</button>`).join('')}</div>`,m=>m.querySelectorAll('.ujo').forEach(b=>b.onclick=()=>{
+ openModal(nama+' · Soal '+(u.no+1)+' dari '+SOAL.length,`<div class="uji"><div style="height:10px;border-radius:5px;background:#0002"><div style="height:100%;width:${u.no/SOAL.length*100}%;border-radius:5px;background:#4caf37"></div></div><p class="muted">${jenis==='pretest'?'Jawab sebisamu sebelum mulai usaha. Hasilnya tidak mengurangi skor gim.':'Jawab berdasarkan pengalamanmu selama bermain.'}</p><h3>${esc(q[0])}</h3>${u.acak[u.no].map(i=>`<button class="ujo" data-i="${i}">${esc(q[1][i])}</button>`).join('')}</div>`,m=>m.querySelectorAll('.ujo').forEach(b=>b.onclick=()=>{
   u.hasil.push(b.dataset.i==='0'?1:0);u.no++;
   if(u.no<SOAL.length){closeModal();ujian(jenis);return}
-  const benar=u.hasil.reduce((x,y)=>x+y,0);a[jenis]={benar:benar,ts:Date.now()};ujiJalan=null;
+  const benar=u.hasil.reduce((x,y)=>x+y,0);a[jenis]={benar:benar,ts:Date.now()};Au.sfx('win');ujiJalan=null;
   ev(0,jenis,JSON.stringify({benar:benar,dari:SOAL.length,per_tp:u.hasil.join(''),sesudah_misi:Object.keys(a.prog.done||{}).length}));save();closeModal();
-  openModal(nama+' selesai',jenis==='pretest'?'<p>Jawabanmu tersimpan. Selamat bermain!</p>':`<p>Pretest: <b>${a.pretest?a.pretest.benar:'-'}/9</b></p><p>Posttest: <b>${benar}/9</b></p>`)}))}
+  openModal(nama+' selesai',jenis==='pretest'?'<p style="text-align:center;font-size:48px;margin:0">🏅</p><p style="text-align:center"><b>Kartu Pengusaha Pemula</b> jadi milikmu. Jawabanmu tersimpan.</p><div class="row" style="justify-content:center"><button class="btn gold small" id="uLanjut">Lanjut ngobrol</button></div>':`<p>Pretest: <b>${a.pretest?a.pretest.benar:'-'}/9</b></p><p>Posttest: <b>${benar}/9</b></p>`);const l=mBody.querySelector('#uLanjut');if(l)l.onclick=()=>{closeModal();kades()}}))}
 setInterval(()=>{const a=cur();if(mode!=='game'||!a||G.lock||anyOverlay())return;
- if(!a.pretest)ujian('pretest');else if(!a.posttest&&a.prog.peluang&&[1,3,4,5,6,7,8,9].every(n=>a.prog.done['L'+n]))ujian('posttest')},1500);
+ if(!a.pretest){if(a.prog.sapa||a.prog.done.L1)ujian('pretest')}else if(!a.posttest&&a.prog.peluang&&[1,3,4,5,6,7,8,9].every(n=>a.prog.done['L'+n]))ujian('posttest')},1500);
 
 /* ------------------------- layar penuh, skala 16:9 ------------------------- */
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d');
@@ -684,7 +789,7 @@ document.addEventListener('contextmenu',e=>{if(!/INPUT|SELECT/.test(e.target.tag
 /* ------------------------- layar & modal ------------------------- */
 function show(id){['boot','loading'].forEach(s=>$('#'+s).classList.toggle('on',s===id));const t=$('#title');t.classList.toggle('on',id!=='none');t.classList.toggle('pra',id==='boot'||id==='loading')}
 const modal=$('#modal'),mBody=$('#mBody');let onModalClose=null;
-function openModal(title,html,mount){$('#mTitle').textContent=title;mBody.innerHTML=html;modal.classList.add('on');mBody.scrollTop=0;Au.sfx('click');if(mount)mount(mBody)}
+function openModal(title,html,mount){Au.sfx('buka');$('#mTitle').textContent=title;mBody.innerHTML=html;modal.classList.add('on');mBody.scrollTop=0;Au.sfx('click');if(mount)mount(mBody)}
 function closeModal(){modal.classList.remove('on');modal.querySelector('.panel').classList.remove('wide');mBody.innerHTML='';const f=onModalClose;onModalClose=null;if(f)f()}
 $('#mClose').onclick=closeModal;
 modal.addEventListener('pointerdown',e=>{if(e.target===modal)closeModal()});
@@ -732,7 +837,8 @@ function heroLive(cv,h){const c=cv.getContext('2d');cancelAnimationFrame(cv.raf)
 function heroDraw(c,h,f,x,y,ht,flip,br=0){const w=ht*150/160;c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.scale(1-br*.025,1+br*.045);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(ATLAS,f*225,h*240,225,240,-w/2,-ht,w,ht);c.restore()}
 let faceLeft=false;
 function drawHero(c,a,x,y){const h=heroOf(a),mv=G.moving;if(G.dir==='l')faceLeft=true;if(G.dir==='r')faceLeft=false;
- const roda=h===7,f=mv?(Math.floor(G.anim*6)%2?2:0):(G.t%4<.5?1:0),b=mv&&!roda?Math.abs(Math.sin(G.anim*12))*3:0;
+ const roda=h===7,kaki=Math.floor(G.anim*4);if(mv&&!G.lock&&kaki!==G.kaki){G.kaki=kaki;Au.sfx('langkah')}
+ const f=mv?(Math.floor(G.anim*6)%2?2:0):(G.t%4<.5?1:0),b=mv&&!roda?Math.abs(Math.sin(G.anim*12))*3:0;
  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y+3,15,5,0,0,7);c.fill();
  c.strokeStyle=HERO[h][1];c.lineWidth=3;c.beginPath();c.ellipse(x,y+3,19,7,0,0,7);c.stroke();
  heroDraw(c,h,f,x,y+5-b,62,faceLeft,mv?0:breath(G.t*1000))}
@@ -748,7 +854,7 @@ function heroMount(m,sel,on){const cv=m.querySelector('#hCv'),c=cv.getContext('2
   c.clearRect(0,0,300,320);heroDraw(c,sel,f,150,310,290,false,breath(d));requestAnimationFrame(loop)})()}
 function openHero(){const a=cur();if(!a)return;let h=heroOf(a);
  openModal('Pilih Karakter',`<div class="form"><div class="full">${heroPicker(h)}</div><div class="row full"><button class="btn gold small" id="hOk">Pakai karakter ini</button></div></div>`,m=>{heroMount(m,h,i=>h=i);
-  m.querySelector('#hOk').onclick=()=>{a.hero=h;a.warna=HERO[h][1];save();Au.sfx('ok');toast('Karakter diganti: '+HERO[h][0]);closeModal()}})}
+  m.querySelector('#hOk').onclick=()=>{a.hero=h;a.warna=HERO[h][1];save();updateHUD();Au.sfx('ok');toast('Karakter diganti: '+HERO[h][0]);closeModal()}})}
 function openCreate(){
  openModal('Pilih Karaktermu',`<div id="s1">${heroPicker(0)}<div class="hnav"><button type="button" class="btn ghost small" id="fGuest" style="color:#fff">Main sebagai tamu</button><button type="button" class="btn gold small" id="fNext">Lanjut</button></div></div><div id="s2" hidden><div class="hcard"><div class="hme"><canvas id="hBig" width="300" height="320" role="img" aria-label="Karakter pilihanmu"></canvas></div><div class="form">
   <label>Nama sesuai absen<input id="fNama" maxlength="24" autocomplete="off" placeholder="mis. Rani Puspita"></label>
@@ -824,9 +930,27 @@ function openSettings(){const ac=cur();openModal('Pengaturan',`<div class="list"
  const kb=m.querySelector('#sKelOk');if(kb)kb.onclick=()=>{ac.kelas=m.querySelector('#sKel').value.trim().toUpperCase();save();setNet();toast('Kode kelas disimpan');trySync()};
  m.querySelector('#sM').onclick=()=>{toggleMusic();openSettings()};m.querySelector('#sF').onclick=()=>{toggleFS();setTimeout(openSettings,400)};
  m.querySelector('#sR').onclick=()=>{if(confirm('Semua akun, progres, dan PIN guru di perangkat ini akan dihapus. Lanjutkan?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}})}
-function openPause(){G.lock=true;openModal('Jeda',`<div class="list"><button class="card" id="pR"><span class="nm">Lanjutkan bermain</span></button>${G.team?'<button class="card" id="pT"><span class="nm">Tim dan peran</span></button>':''}<button class="card" id="pS"><span class="nm">Pengaturan</span></button><button class="card" id="pL"><span class="nm">Papan peringkat</span></button>${cur().pretest&&!cur().posttest?'<button class="card" id="pU"><span class="nm">Posttest (kerjakan jika diminta guru)</span></button>':''}<button class="card" id="pQ"><span class="nm">Simpan dan keluar ke menu</span></button></div>`,m=>{
- m.querySelector('#pR').onclick=closeModal;const pu=m.querySelector('#pU');if(pu)pu.onclick=()=>{closeModal();ujian('posttest')};const pt=m.querySelector('#pT');if(pt)pt.onclick=()=>openTeam(()=>{updateHUD();toast('Peranmu: '+cur().tim.peran)});m.querySelector('#pS').onclick=openSettings;m.querySelector('#pL').onclick=openBoard;m.querySelector('#pQ').onclick=()=>{closeModal();exitGame()}});
- onModalClose=()=>{G.lock=false}}
+function tutupBuka(){onModalClose=()=>{G.lock=false}}
+function openProfil(){const a=cur();if(!a)return;const p=a.prog,hr=heroOf(a);G.lock=true;
+ const st=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
+ openModal('Profil Pemain',`<div class="prof"><div class="pfoto" style="--hc:${HERO[hr][1]}"><canvas id="pfCv" width="300" height="320"></canvas><b>${esc(a.nama)}</b><span>${HERO[hr][0]}</span></div>
+ <div class="pinfo"><div class="pstat">${st('Hari',Math.max(1,p.hari||1))}${st('Kas',rp(500000+p.laba))}${st('Reputasi','★ '+p.rep)}${st('Dampak','♥ '+p.dampak)}${st('Tujuan belajar',tpCount(a)+'/9')}${st('Kamus',(p.kamus||[]).length+'/'+KAMUS.length)}</div>
+ <p>${a.pretest?'🏅 Kartu Pengusaha Pemula':'🔒 Lencana pertama: selesaikan obrolan dengan Pak Kades'}</p>
+ <div class="row"><button class="btn gold small" id="pfGanti">Ganti karakter</button></div></div></div>`,m=>{heroLive(m.querySelector('#pfCv'),hr);m.querySelector('#pfGanti').onclick=()=>{openHero();tutupBuka()}});
+ tutupBuka()}
+function openPause(){const a=cur(),p=a.prog;G.lock=true;
+ const ubin=(id,ik,nm,cls='')=>`<button class="ubin ${cls}" id="${id}"><i>${ik}</i>${nm}</button>`;
+ openModal('Jeda',`<button class="pkartu" id="pP">${heroPic(heroOf(a))}<span><b>${esc(a.nama)}</b><small>Hari ${Math.max(1,p.hari||1)} · ${rp(500000+p.laba)} · TP ${tpCount(a)}/9</small></span><em>Lihat profil ›</em></button>
+ <button class="ubin lanjut" id="pR"><i>▶</i>Lanjutkan bermain</button>
+ <div class="ubins">${ubin('pK','📖','Kamus')}${ubin('pL','🏆','Peringkat')}${ubin('pS','⚙️','Pengaturan')}${G.team?ubin('pT','👥','Tim & peran'):''}${a.pretest&&!a.posttest?ubin('pU','📝','Posttest<small>jika diminta guru</small>'):''}${ubin('pQ','🚪','Simpan & keluar','keluar')}</div>`,m=>{
+  const on=(id,f)=>{const e=m.querySelector(id);if(e)e.onclick=()=>{Au.sfx('click');f()}};
+  on('#pR',closeModal);on('#pP',openProfil);on('#pK',()=>{closeModal();G.lock=false;bukaKamus();tutupBuka();G.lock=true});
+  on('#pL',openBoard);on('#pS',openSettings);on('#pT',()=>openTeam(()=>{updateHUD();toast('Peranmu: '+cur().tim.peran)}));
+  on('#pU',()=>{closeModal();ujian('posttest')});on('#pQ',()=>{closeModal();exitGame()})});
+ tutupBuka()}
+const TIP={hName:'Profil pemain',hHari:'Hari usahamu. Bertambah setiap toko dibuka.',hKas:'Uang usahamu saat ini.',hRep:'Reputasi: kepercayaan warga.',hDmp:'Dampak baik bagi desa.',hTp:'Tujuan belajar yang sudah dicapai.',gKamus:'Kamus istilah',gMusic:'Musik dan suara',gFs:'Layar penuh',gPause:'Jeda'};
+for(const [id,t] of Object.entries(TIP)){const e=document.getElementById(id);e.dataset.tip=t;e.removeAttribute('title');
+ if(id[0]==='h'){e.tabIndex=0;e.setAttribute('role','button');e.onclick=()=>{if(G.lock||anyOverlay())return;Au.sfx('click');id==='hName'?openProfil():toast(t)};e.onkeydown=k=>{if(k.key==='Enter'){k.stopPropagation();e.onclick()}}}}
 
 /* ------------------------- papan peringkat ------------------------- */
 async function openBoard(){openModal('Papan Peringkat','<p>Memuat…</p>');
@@ -1041,7 +1165,17 @@ setInterval(()=>{const x=Au.ctx;if(!x||x.state!=='running')return;if(!ALAM)alamS
 function gelembung(c,x,y,r,isi,warna){c.beginPath();c.moveTo(x-r*.55,y+r*.6);c.lineTo(x,y+r*1.55);c.lineTo(x+r*.55,y+r*.6);c.closePath();c.arc(x,y,r,0,Math.PI*2);
  c.lineJoin='round';c.strokeStyle='#3b1f10';c.lineWidth=8;c.stroke();c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.fillStyle=warna;c.fill();
  c.fillStyle='#fff';c.font='900 '+Math.round(r*1.4)+'px "Trebuchet MS",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(isi,x,y+1)}
-function penanda(c,cx,cy,ob){const a=cur(),t=G.t,k=S<.75?1.35:1,diam=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!ob||!ob.pt)return;const p=ob.pt,px=p.x-cx,py=p.y-cy;c.save();
+let JK='',JL=[];
+function jejak(c,cx,cy,p){const tx=v=>Math.floor(v/TS),s=tx(G.y)*MW+tx(G.x),g=tx(p.y)*MW+tx(p.x),key=s+'-'+g;
+ if(key!==JK){JK=key;JL=[];const par=new Int32Array(MW*MH).fill(-1),q=[g];par[g]=g;
+  for(let h=0;h<q.length&&par[s]<0;h++){const i=q[h],x=i%MW;for(const j of [x>0?i-1:-1,x<MW-1?i+1:-1,i-MW,i+MW])if(j>=0&&j<MW*MH&&par[j]<0&&(!solid[j]||j===s)){par[j]=i;q.push(j)}}
+  if(par[s]>=0)for(let i=s;;i=par[i]){JL.push([i%MW*TS+16,Math.floor(i/MW)*TS+16]);if(i===g)break}}
+ c.save();c.lineCap=c.lineJoin='round';const gerak=matchMedia('(prefers-reduced-motion: reduce)').matches?0:(G.t*30)%30;
+ let lalu=0,d=34+gerak;for(let i=1;i<JL.length&&d<420;i++){const [ax,ay]=JL[i-1],[bx,by]=JL[i],len=Math.hypot(bx-ax,by-ay);
+  for(;d<lalu+len&&d<420;d+=30){const f=(d-lalu)/len;c.save();c.translate(ax+(bx-ax)*f-cx,ay+(by-ay)*f-cy);c.rotate(Math.atan2(by-ay,bx-ax));c.beginPath();c.moveTo(-5,-8);c.lineTo(4,0);c.lineTo(-5,8);c.strokeStyle='#3b1f10';c.lineWidth=8;c.stroke();c.strokeStyle='#ffe04d';c.lineWidth=4;c.stroke();c.restore()}
+  lalu+=len}
+ c.restore()}
+function penanda(c,cx,cy,ob){const a=cur(),t=G.t,k=S<.75?1.35:1,diam=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!ob||!ob.pt)return;const p=ob.pt,px=p.x-cx,py=p.y-cy;if(a&&Object.keys(a.prog.done||{}).length<4)jejak(c,cx,cy,p);c.save();
  if(a&&a.prog.done.L1&&a.prog.masalah.length<3)G.npcs.forEach(n=>{if(n.mas&&!a.prog.masalah.includes(n.mas)&&Math.hypot(n.x-p.x,n.y-p.y)>4)gelembung(c,n.x-cx,n.y-cy-96,11*k,'?','#2b8fc0')});
  if(px>-20&&px<W+20&&py>0&&py<H+40){const d=diam?0:(t*.9)%1;
   c.strokeStyle='#fff';c.lineWidth=6;c.beginPath();c.ellipse(px,py+4,22,9,0,0,7);c.stroke();c.strokeStyle='#ff4d2e';c.lineWidth=3;c.stroke();
@@ -1080,7 +1214,8 @@ function drawGame(){const c=ctx,cx=Math.round(G.cam.x),cy=Math.round(G.cam.y),t=
  updateObj(ob)}
 let lastObj='';
 function objective(){const a=cur();if(!a)return null;const p=a.prog,k=G.npcs.find(n=>n.id==='kades'),pas=POI.find(q=>q.id==='pasar'),tk=POI.find(q=>q.id==='toko');
- if(!p.done.L1)return{txt:'Temui <b>Pak Kades</b> di dekat gerbang desa.',pt:k&&{x:k.x,y:k.y,up:72}};
+ if(!p.done.L1&&G.awal&&Math.hypot(G.x-G.awal.x,G.y-G.awal.y)>70)p.jalan=1;
+ if(!p.done.L1)return{txt:p.sapa?'Bicara lagi dengan <b>Pak Kades</b>.':!p.jalan?'Coba jalan dulu: '+(touch?'geser <b>joystick</b> di kiri bawah.':'tekan <b>panah</b> atau <b>WASD</b>.'):k&&Math.hypot(k.x-G.x,k.y-G.y)<56?(touch?'Ketuk <b>tombol aksi</b>':'Tekan <b>E</b>')+' untuk menyapa Pak Kades.':'Bagus! Ikuti tanda <b>!</b> ke Pak Kades.',pt:k&&{x:k.x,y:k.y,up:72}};
  if(p.masalah.length<3){const n=G.npcs.find(q=>q.mas&&!p.masalah.includes(q.mas));return{txt:'Dengarkan keluhan 3 warga di sekitar pasar (<b>'+p.masalah.length+'/3</b>).',pt:n&&{x:n.x,y:n.y,up:72}}}
  if(!p.peluang)return{txt:'Pilih peluang usaha di <b>Pasar</b>.',pt:pas&&{x:pas.x,y:pas.y-10,up:20}};
  if(!p.done.L3){const kt=POI.find(q=>q.id==='kantor');return{txt:'Susun <b>rencana usaha</b> (lean canvas) di Kantor Rencana.',pt:kt&&{x:kt.x,y:kt.y-10,up:20}}}
@@ -1097,7 +1232,7 @@ function updateObj(ob){const a=cur();let txt=ob?ob.txt:'',slot='',hit='';
  const t=txt||slot?`<header><span>Misi</span>${hit?`<em>${hit}</em>`:''}</header><p>${txt}</p>${slot}`:'';
  if(t!==lastObj){lastObj=t;const o=$('#obj');o.innerHTML=t;o.hidden=!t;o.onclick=()=>o.classList.toggle('kecil');o.classList.remove('baru','kecil');void o.offsetWidth;o.classList.add('baru')}}
 const meter=(ico,nama,v)=>`<i>${ico}</i><span><small>${nama}</small> ${v}<em><u style="width:${clamp(v*2,0,100)}%"></u></em></span>`;
-function updateHUD(){const a=cur();if(!a)return;const p=a.prog,tp=tpCount(a);$('#hName').textContent=a.nama+(G.team&&a.tim?' · '+a.tim.peran:'');$('#hHari').textContent='Hari '+Math.max(1,p.hari||1);
+function updateHUD(){const a=cur();if(!a)return;const p=a.prog,tp=tpCount(a);$('#hName').innerHTML=`<i class="ava" style="--hc:${HERO[heroOf(a)][1]};background-image:url(${ATLAS.src});background-position:-9px ${-heroOf(a)*66-3}px"></i><span>${esc(a.nama+(G.team&&a.tim?' · '+a.tim.peran:''))}</span>`;$('#hHari').textContent='Hari '+Math.max(1,p.hari||1);
  $('#hKas').innerHTML='<i class="koin">Rp</i><span><small>Kas</small>'+esc(rp(500000+p.laba).replace(/^Rp\s*/,''))+'</span>';
  $('#hRep').innerHTML=meter('★','Reputasi',p.rep);$('#hDmp').innerHTML=meter('♥','Dampak',p.dampak);
  $('#hTp').innerHTML=`<span><small>TP</small> ${tp}/9<em class="seg">${Array.from({length:9},(_,n)=>`<u class="${n<tp?'on':''}"></u>`).join('')}</em></span>`}
@@ -1109,11 +1244,30 @@ function vnShow(who,banyak){$('#dlg').onclick=vnTap;const L=$('#vnMe'),R=$('#vnN
  R.hidden=!sp;if(sp){R.width=sp.width;R.height=sp.height;R.getContext('2d').drawImage(sp,0,0)}
  L.classList.toggle('diam',!!sp&&!banyak);R.classList.toggle('diam',banyak);$('#dlg').classList.toggle('npc',!!sp)}
 let ketikT=0;
-function ketikSelesai(){clearInterval(ketikT);ketikT=0;const t=$('#dTx');t.firstChild.textContent=t.dataset.full;t.lastChild.textContent='';$('#dlg').classList.remove('typing')}
+const KAMUS=[['Kewirausahaan','kewirausahaan|wirausaha','Berani memulai usaha untuk memenuhi kebutuhan orang lain dan menciptakan nilai.'],
+['Peluang usaha','peluang( usaha)?','Kebutuhan atau masalah yang bisa dijawab dengan produk atau jasa.'],
+['Lean canvas','lean canvas','Rencana usaha satu halaman: masalah, pelanggan, solusi, saluran, pendapatan, dan biaya.'],
+['Pelanggan','pelanggan','Orang yang membeli produk atau jasamu.'],
+['Saluran','saluran','Cara pelanggan mengenal dan mendapatkan produkmu.'],
+['Pendapatan','pendapatan','Uang yang masuk dari penjualan.'],
+['Biaya bahan','biaya bahan','Uang untuk membeli bahan bagi setiap produk.'],
+['Modal','modal','Uang atau sumber daya untuk memulai dan menjalankan usaha.'],
+['Laba','laba|untung','Pendapatan dikurangi semua biaya.'],
+['Promosi','promosi','Usaha memperkenalkan produk agar orang tertarik membeli.'],
+['Pembukuan','pembukuan','Catatan uang masuk dan uang keluar.'],
+['Reputasi','reputasi','Kepercayaan orang terhadap usahamu.']];
+const RKAMUS=new RegExp('\\b('+KAMUS.map(k=>k[1]).join('|')+')\\b|(Pak Kades|Kantor Rencana|Toko Kamu|Pasar|Gudang)|(^(?:Tugas[^:\\n]*|Pilih[^:\\n]*|Ayo[^.\\n]*)[:.])','gim');
+const warnai=s=>esc(s).replace(RKAMUS,m=>{const i=KAMUS.findIndex(k=>new RegExp('^('+k[1]+')$','i').test(m));return `<mark class="${i>=0?'ist':/^(Tugas|Pilih|Ayo)/.test(m)?'pen':'tmp'}">${m}</mark>`});
+function catatKamus(s){const a=cur();if(!a)return;const d=a.prog.kamus=a.prog.kamus||[],baru=KAMUS.filter(k=>!d.includes(k[0])&&new RegExp('\\b('+k[1]+')\\b','i').test(s)).map(k=>k[0]);
+ if(baru.length){d.push(...baru);save();Au.sfx('kamus');toast('📖 Masuk Kamus: '+baru.join(', '))}}
+function bukaKamus(){const a=cur();if(!a||G.lock||anyOverlay())return;const d=a.prog.kamus||[];
+ openModal('Kamus Usaha · '+d.length+'/'+KAMUS.length,`<div class="kms">${KAMUS.map(k=>d.includes(k[0])?`<div><b>${k[0]}</b><p>${k[2]}</p></div>`:'<div class="kunci"><b>🔒 ???</b><p>Temukan istilah ini lewat obrolan.</p></div>').join('')}</div>`)}
+$('#gKamus').onclick=bukaKamus;
+function ketikSelesai(){clearInterval(ketikT);ketikT=0;const t=$('#dTx');t.firstChild.innerHTML=warnai(t.dataset.full);t.lastChild.textContent='';$('#dlg').classList.remove('typing')}
 function ketik(s){const t=$('#dTx');clearInterval(ketikT);t.dataset.full=s;t.innerHTML='<span></span><span style="visibility:hidden"></span>';let n=0;$('#dlg').classList.add('typing');
- const step=()=>{n+=2;t.firstChild.textContent=s.slice(0,n);t.lastChild.textContent=s.slice(n);if(n>=s.length)ketikSelesai()};step();if(n<s.length)ketikT=setInterval(step,28)}
+ const step=()=>{n+=2;if(n%4===2)Au.sfx($('#dlg').classList.contains('npc')?'blip':'blipKu');t.firstChild.innerHTML=warnai(s.slice(0,n));t.lastChild.textContent=s.slice(n);if(n>=s.length)ketikSelesai()};step();if(n<s.length)ketikT=setInterval(step,28)}
 function vnTap(e){if(e.target.closest('button'))return;if(ketikT)return ketikSelesai();if($('#dlg').classList.contains('next'))pick(0)}
-function say(who,text,choices){choices=choices||['Lanjut'];return new Promise(res=>{vnShow(who,!!choices&&choices.length>1);$('#dWho').textContent=who;ketik(text);$('#dlg').classList.toggle('next',!!choices&&choices.length===1&&choices[0]==='Lanjut');const ch=$('#dCh');ch.innerHTML='';dlgN=choices.length;
+function say(who,text,choices){choices=choices||['Lanjut'];return new Promise(res=>{vnShow(who,!!choices&&choices.length>1);$('#dWho').textContent=who;ketik(text);catatKamus(text);$('#dlg').classList.toggle('next',!!choices&&choices.length===1&&choices[0]==='Lanjut');const ch=$('#dCh');ch.innerHTML='';dlgN=choices.length;
  choices.forEach((c,i)=>{const b=document.createElement('button');b.className='btn small '+(choices.length>1?'teal':'gold');b.textContent=(choices.length>1?(i+1)+'. ':'')+c;b.onclick=()=>pick(i);ch.appendChild(b)});
  dlg.classList.add('on');G.lock=true;Au.sfx('talk');dlgRes=res})}
 function pick(i){if(!dlgRes)return;if(ketikT)return ketikSelesai();const r=dlgRes;dlgRes=null;dlg.classList.remove('on');Au.sfx('click');setTimeout(()=>{G.lock=false},60);r(i)}
@@ -1140,7 +1294,8 @@ async function talk(n){const a=cur(),pr=a.prog;
  else toast('Masalah dicatat ('+pr.masalah.length+'/3)');save();updateHUD()}
 async function kades(){const a=cur(),pr=a.prog;
  if(!pr.done.L1){
-  await say('Pak Kades','Selamat datang di Kampung Cuan. Desa ini punya banyak peluang, tapi hanya terlihat oleh yang mau memperhatikan kebutuhan warganya.');
+  if(!pr.sapa){await say('Pak Kades','Selamat datang di Kampung Cuan. Desa ini punya banyak peluang, tapi hanya terlihat oleh yang mau memperhatikan kebutuhan warganya.');pr.sapa=1;save()}
+  if(!a.pretest){await say('Pak Kades','Sebelum mulai usaha, Bapak mau tahu dulu apa yang sudah kamu tahu. Ada 9 pertanyaan singkat. Jawab sebisamu saja.');ujian('pretest');return}
   const O=['Berani memulai usaha untuk memenuhi kebutuhan orang lain dan menciptakan nilai','Kemampuan menjual barang apa saja dengan untung sebesar mungkin dalam waktu cepat','Memiliki modal besar untuk membuka toko sendiri sehingga tidak perlu bekerja pada orang'],U=[0,1,2].sort((x,y)=>rnd(a.created%997+x*7)-rnd(a.created%997+y*7));
   const c=U[await say('Pak Kades','Sebelum mulai: menurutmu, apa itu kewirausahaan?',U.map(i=>O[i]))];
   if(c===0){await say('Pak Kades','Tepat. Usaha yang bertahan lama dimulai dari kebutuhan nyata dan nilai bagi orang lain, bukan hanya untung.');tpSet(1,2);gain({rep:1})}
@@ -1177,51 +1332,59 @@ function openGudang(){const a=cur(),pr=a.prog,g=pr.gudang,B=BIDANG[a.bidang],H=B
  let ri=0;while(ri<2&&g.best[GR[ri].k]>0)ri++;
  let x;const newX=()=>{const R=GR[ri];x={sup:R.B?'B':'A',qty:R.qty,help:0,jam:8}};newX();
  const draw=()=>{const R=GR[ri],pA=Math.round(1.2*H),pB=Math.round(.9*H);
-  mBody.innerHTML=`<div class="tabs" style="align-items:center">${GR.map((r,i)=>`<button data-r="${i}" class="${i===ri?'on':''}" ${i>0&&!(g.best[GR[i-1].k]>0)?'disabled style="opacity:.4"':''}>Ronde ${r.k} ${stars(g.best[r.k]||0)}</button>`).join('')}<span style="flex:1"></span><button class="btn gold small" id="gRun" style="color:#4a3200;padding:0 22px;height:46px;font-size:18px;border-radius:12px">Jalankan produksi</button></div>
-   <div class="note" style="margin-bottom:12px"><b>${esc(R.t)}.</b> ${esc(R.s)} <b>Target: ${R.qty} ${esc(B.produk)}</b> dalam ${R.hari} hari. Modal: <b>${rp(R.modal*H)}</b>. Kamu sendiri sudah bekerja; tiap orang menghasilkan 2 unit per jam.</div>
-   <div class="gd"><div>
-    <div class="ctl"><h4>1. Bahan: pilih pemasok</h4><div class="seg" id="gSup"><button data-v="A">Toko bahan dekat<small>${rp(pA)}/unit · tanpa ongkos</small></button><button data-v="B" ${R.B?'':'disabled'}>${R.B?'Pasar besar':'Pasar besar (jalan putus)'}<small>${rp(pB)}/unit · ongkos ${rp(5*H)} · 3 jam perjalanan</small></button></div></div>
-    <div class="ctl"><h4>Jumlah bahan dibeli: <span id="gQ"></span> unit</h4><input type="range" id="gQty" min="0" max="${R.qty*2}" step="1" value="${x.qty}"></div>
-    <div class="ctl"><h4>2. Tenaga kerja tambahan (upah ${rp(5*H)} per orang per hari)</h4><div class="seg" id="gHelp">${[0,1,2,3].map(n=>`<button data-v="${n}">${n} orang</button>`).join('')}</div></div>
-    <div class="ctl"><h4>3. Jam kerja per hari</h4><div class="seg" id="gJam"><button data-v="6">6 jam</button><button data-v="8">8 jam</button><button data-v="10">10 jam<small>lembur</small></button></div></div>
-   </div><div class="pv" id="gpv"></div></div>
-   `;
+  const kartu=(v,ik,nm,ket,off)=>`<button data-v="${v}" ${off?'disabled':''}><i>${ik}</i>${nm}<small>${ket}</small></button>`;
+  mBody.innerHTML=`<div class="tabs gtabs">${GR.map((r,i)=>`<button data-r="${i}" class="${i===ri?'on':''}" ${i>0&&!(g.best[GR[i-1].k]>0)?'disabled style="opacity:.4"':''}>Ronde ${r.k} ${stars(g.best[r.k]||0)}</button>`).join('')}</div>
+   <div class="gorder" title="${esc(R.s)}"><b>📣 ${esc(R.t)}</b><span>📦 ${R.qty} ${esc(B.produk)}</span><span>📅 ${R.hari} hari</span><span>💰 ${rp(R.modal*H)}</span></div>
+   <div class="gscene" id="gScene"></div><div class="gmeter" id="gpv"></div>
+   <div class="gctl">
+    <div><h4>Bahan dari mana?</h4><div class="gpick" id="gSup">${kartu('A','🏪','Toko dekat',rp(pA)+'/unit')}${kartu('B','🛻','Pasar besar',R.B?rp(pB)+'/unit + ongkos '+rp(5*H)+' · 3 jam':'Jalan putus',!R.B)}</div></div>
+    <div><h4>Beli bahan: <span id="gQ"></span> unit</h4><div class="gqty"><button data-q="-5">−</button><input type="range" id="gQty" aria-label="Jumlah bahan" min="0" max="${R.qty*2}" step="1" value="${x.qty}"><button data-q="5">+</button></div></div>
+    <div><h4>Pekerja tambahan <small>${rp(5*H)}/orang/hari</small></h4><div class="gpick" id="gHelp">${[0,1,2,3].map(n=>kartu(n,n?'👷'.repeat(n):'🙅','+'+n,'')).join('')}</div></div>
+    <div><h4>Jam kerja per hari</h4><div class="gpick" id="gJam">${kartu(6,'🌤️','6 jam','santai')}${kartu(8,'☀️','8 jam','normal')}${kartu(10,'🌙','10 jam','lembur')}</div></div></div>
+   <details class="gdet"><summary>🧮 Lihat hitungan</summary><div id="gDet"></div></details>
+   <button class="btn gold grun" id="gRun">▶ Jalankan produksi</button>`;
   mBody.querySelectorAll('.tabs button[data-r]').forEach(b=>b.onclick=()=>{ri=+b.dataset.r;newX();Au.sfx('click');draw()});
   const segs={gSup:'sup',gHelp:'help',gJam:'jam'};
   Object.keys(segs).forEach(id=>mBody.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{x[segs[id]]=segs[id]==='sup'?b.dataset.v:+b.dataset.v;Au.sfx('click');upd()}));
-  mBody.querySelector('#gQty').oninput=e=>{x.qty=+e.target.value;upd()};
+  const sl=mBody.querySelector('#gQty');sl.oninput=()=>{x.qty=+sl.value;upd()};
+  mBody.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{sl.value=x.qty+ +b.dataset.q;x.qty=+sl.value;Au.sfx('tick');upd()});
   mBody.querySelector('#gRun').onclick=run;upd()};
- const upd=()=>{const R=GR[ri],c=gudangCalc(H,R,x);
+ const upd=()=>{const R=GR[ri],c=gudangCalc(H,R,x),me=heroOf(a);
   Object.entries({gSup:'sup',gHelp:'help',gJam:'jam'}).forEach(([id,k])=>mBody.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',String(b.dataset.v)===String(x[k]))));
   mBody.querySelector('#gQ').textContent=x.qty;
-  mBody.querySelector('#gpv').innerHTML=`<h4 style="margin:0 0 8px;font-size:18px">Pratinjau</h4><table class="rep">
+  const sc=mBody.querySelector('#gScene');sc.classList.toggle('malam',x.jam===10);
+  sc.innerHTML=`<div class="gkru">${Array.from({length:x.help+1},(_,n)=>heroPic((me+n*3)%8)).join('')}</div><div class="gtumpuk" aria-label="${x.qty} unit bahan">${'<i>🧺</i>'.repeat(Math.ceil(x.qty/10))}</div>${x.sup==='B'?'<div class="gtruk">🛻💨</div>':''}<div class="glangit">${x.jam===10?'🌙':'☀️'}</div>`;
+  const meter=(nm,isi,max,teks,ok)=>`<div class="${ok?'ok':'kurang'}"><span>${ok?'✅':'⚠️'} ${nm}<b>${teks}</b></span><em><u style="width:${Math.min(100,isi/max*100)}%"></u></em></div>`;
+  mBody.querySelector('#gpv').innerHTML=meter('Produksi',c.produced,R.qty,c.produced+' / '+R.qty,c.produced>=R.qty)+meter('Modal terpakai',c.cost,c.modal,rp(c.cost)+' / '+rp(c.modal),c.cost<=c.modal)
+   +(c.lembur?'<p>😓 Lembur: tim lelah, semangat turun.</p>':'')+(c.waste>.05?`<p>🗑️ Bahan berlebih ${x.qty-R.qty} unit (${rp(c.wasteCost)}).</p>`:'');
+  mBody.querySelector('#gDet').innerHTML=`<table class="rep">
    <tr><td>Jam kerja tersedia${c.trav?' (dikurangi perjalanan '+c.trav+' jam)':''}</td><td>${c.hours} jam = ${c.cap} unit</td></tr>
-   <tr><td>Bahan dibeli</td><td>${x.qty} unit</td></tr>
-   <tr><td>Bisa diproduksi</td><td class="${c.produced>=R.qty?'pos':'neg'}">${c.produced} dari ${R.qty}</td></tr>
    <tr><td>Bahan (${x.qty} x ${rp(c.price)})</td><td>${rp(x.qty*c.price)}</td></tr>
    <tr><td>Ongkos pemasok</td><td>${rp(c.ongkos)}</td></tr>
-   <tr><td>Upah tenaga tambahan</td><td>${rp(x.help*c.wage*R.hari)}</td></tr>
-   <tr class="tot"><td>Total biaya</td><td class="${c.cost<=c.modal?'pos':'neg'}">${rp(c.cost)}</td></tr></table>
-   <div class="bar2 ${c.cost>c.modal?'over':''}"><i style="width:${Math.min(100,c.cost/c.modal*100)}%"></i></div>
-   <p class="muted" style="margin:0">Modal ${rp(c.modal)}${c.cost>c.modal?' · kelebihan '+rp(c.cost-c.modal):''}</p>
-   ${c.lembur?'<p class="neg" style="font-weight:700;margin:6px 0 0">Lembur: tenaga lelah, semangat tim turun.</p>':''}${c.waste>.05?'<p class="neg" style="font-weight:700;margin:6px 0 0">Bahan berlebih: '+(x.qty-R.qty)+' unit terbuang ('+rp(c.wasteCost)+').</p>':''}`};
+   <tr><td>Upah tenaga tambahan</td><td>${rp(x.help*c.wage*R.hari)}</td></tr></table><p class="muted">Kamu sendiri sudah bekerja. Tiap orang menghasilkan 2 unit per jam.</p>`};
  const run=()=>{const R=GR[ri],c=gudangCalc(H,R,x),les=[];
   if(c.pass){const first=!g.rew[R.k];g.best[R.k]=Math.max(g.best[R.k]||0,c.stars);
-   if(first){g.rew[R.k]=1;gain({rep:(c.stars===3?1:0)-(c.lembur?1:0),dampak:c.lembur?-1:(c.stars===3?1:0)})}Au.sfx('coin');
+   if(first){g.rew[R.k]=1;gain({rep:(c.stars===3?1:0)-(c.lembur?1:0),dampak:c.lembur?-1:(c.stars===3?1:0)})}Au.sfx('win');
    if(c.lembur)les.push('Lembur membuat targetnya terkejar, tetapi tim kelelahan. Sumber daya manusia juga perlu dijaga, bukan hanya diperas.');
    if(c.waste>.05)les.push('Kamu membeli '+(x.qty-R.qty)+' unit bahan melebihi kebutuhan. Bahan berlebih adalah modal yang terbuang ('+rp(c.wasteCost)+').');
    if(c.stars===3)les.push('Bahan pas, biaya terkendali, dan tim tidak lembur. Itu pengelolaan sumber daya yang efisien.')}
-  else{Au.sfx('bad');
+  else{Au.sfx('lose');
    if(x.qty<R.qty)les.push('Bahan yang dibeli ('+x.qty+') kurang dari target ('+R.qty+').');
    if(c.cap<R.qty)les.push('Kapasitas kerja hanya '+c.cap+' unit, kurang dari target. Tambah tenaga kerja atau jam kerja, atau pilih pemasok yang tidak memakan waktu perjalanan.');
    if(c.cost>c.modal)les.push('Biaya melebihi modal sebesar '+rp(c.cost-c.modal)+'. Pertimbangkan pemasok yang lebih murah atau kurangi tenaga tambahan yang tidak perlu.')}
   ev(4,'gudang',JSON.stringify({ronde:R.k,sup:x.sup,qty:x.qty,help:x.help,jam:x.jam,lulus:c.pass,bintang:c.stars,biaya:c.cost}));
   const all=GR.every(r=>g.best[r.k]>0),tot=GR.reduce((t,r)=>t+(g.best[r.k]||0),0);
   if(Object.keys(g.best).length)tpSet(4,all?(tot>=7?2:1):1);if(all)pr.done.L4=true;save();updateHUD();
-  mBody.innerHTML=`<h3>${c.pass?'Produksi berhasil':'Belum berhasil'} ${c.pass?stars(c.stars):''}</h3><table class="rep"><tr><td>Diproduksi</td><td>${c.produced} dari ${R.qty}</td></tr><tr><td>Total biaya</td><td class="${c.cost<=c.modal?'pos':'neg'}">${rp(c.cost)} (modal ${rp(c.modal)})</td></tr></table>
+  const me=heroOf(cur()),warna=['#ff6f59','#ffc83d','#27c0cf','#8bd450','#b583ff'];
+  mBody.innerHTML=`<div class="pesta ${c.pass?'menang':'kalah'}">${c.pass?'<div class="konfeti">'+Array.from({length:60},(_,n)=>`<u style="left:${n*37%100}%;background:${warna[n%5]};animation-delay:${n%12*.12}s"></u>`).join('')+'</div>':''}
+    <h2>${c.pass?'🎉 PRODUKSI BERHASIL!':'😢 BELUM BERHASIL'}</h2>
+    ${c.pass?`<div class="bintang" role="img" aria-label="${c.stars} dari 3 bintang">${[1,2,3].map(n=>`<i class="${n<=c.stars?'isi':''}" style="animation-delay:${n*.35}s">★</i>`).join('')}</div>`:''}
+    <div class="tim">${[0,1,2,3].slice(0,x.help+1).map(n=>heroPic((me+n*3)%8)).join('')}</div>
+    <div class="hangka"><span>📦 ${c.produced} / ${R.qty}</span><span>💰 ${rp(c.cost)} dari ${rp(c.modal)}</span></div></div>
    <h3>Catatan belajar</h3>${les.map(t=>'<p>• '+esc(t)+'</p>').join('')}
    ${c.pass&&all?`<p class="note"><b>Semua ronde selesai.</b> Total ${tot} dari 9 bintang. ${tot>=7?'Pengelolaan sumber dayamu sudah efisien.':'Ulangi ronde untuk menambah bintang; target efisien adalah minimal 7 bintang.'}</p>`:''}
    <div class="row" style="margin-top:12px;justify-content:flex-start">${c.pass&&ri<2?'<button class="btn gold small" id="gNext">Ronde berikutnya</button>':''}${c.pass&&all?'<button class="btn gold small" id="gEnd">Selesai</button>':''}<button class="btn ghost small" id="gAgain" style="color:#fff">${c.pass?'Ulangi ronde ini':'Coba lagi'}</button></div>`;
+  mBody.scrollTop=0;if(c.pass)for(let n=0;n<c.stars;n++)setTimeout(()=>Au.sfx('coin'),900+n*350);
   const nx=mBody.querySelector('#gNext');if(nx)nx.onclick=()=>{ri++;newX();draw()};const en=mBody.querySelector('#gEnd');if(en)en.onclick=closeModal;
   mBody.querySelector('#gAgain').onclick=()=>{draw()}};
  openModal('Gudang: Kelola Sumber Daya','',()=>{});modal.querySelector('.panel').classList.add('wide');draw()}
@@ -1362,7 +1525,7 @@ async function timBoard(a){const box=mBody.querySelector('#timBox');if(!box)retu
  box.innerHTML=`<h3>Tim ${esc(a.tim.nama)} (${src})</h3><table class="rep">${rows.map(x=>`<tr><td>${esc(x.nama)}${x.peran?' · '+esc(x.peran):''}</td><td>${x.skor} poin · ${x.tp} TP</td></tr>`).join('')}<tr class="tot"><td>Total tim</td><td>${tot} poin</td></tr></table>`}
 async function kantor(){const a=cur(),pr=a.prog,B=BIDANG[a.bidang];
  if(!pr.peluang){await say('Kantor Rencana','Pilih dulu peluang usaha di Pasar. Rencana usaha berangkat dari peluang yang kamu temukan.');return}
- if(!pr.canvas||!pr.canvas.attempts)await say('Kantor Rencana','Lean canvas adalah rencana usaha satu halaman dengan enam kotak: masalah, pelanggan, solusi, saluran, pendapatan, dan biaya.\nPilih kartu yang paling tepat untuk usahamu: '+B.produk+'.');
+ if(!pr.canvas||!pr.canvas.attempts)await say('Kantor Rencana','Lean canvas adalah rencana usaha satu halaman dengan enam kotak: masalah, pelanggan, solusi, saluran, pendapatan, dan biaya.\nJawab pertanyaan Pak Kades untuk usahamu: '+B.produk+'.');
  openCanvas()}
 function openCanvas(){const a=cur(),pr=a.prog,data=KARTU[a.bidang];pr.canvas=pr.canvas||{placed:{},attempts:0};const st=pr.canvas;
  const cards=[];BLOK.forEach(b=>{const d=data[b[0]];cards.push({id:b[0]+'S',blok:b[0],text:d[0],strong:true},{id:b[0]+'W',blok:b[0],text:d[1],strong:false,why:d[2]})});
@@ -1370,25 +1533,26 @@ function openCanvas(){const a=cur(),pr=a.prog,data=KARTU[a.bidang];pr.canvas=pr.
  const byId=id=>cards.find(c=>c.id===id),nm=k=>BLOK.find(b=>b[0]===k)[1];
  let sel=null,res=null,done=false;
  const full=()=>BLOK.every(b=>st.placed[b[0]]);
- const draw=()=>{const used=Object.values(st.placed),pool=cards.filter(c=>!used.includes(c.id));
-  mBody.innerHTML=`<p class="muted" style="margin:0 0 10px">Ketuk sebuah kartu, lalu ketuk kotak yang cocok. Ketuk kartu di dalam kotak untuk mengembalikannya.${st.attempts?' Percobaan ke-'+(st.attempts+1)+'.':''}</p>
-   <div class="lc">${BLOK.map(b=>{const c=byId(st.placed[b[0]]),r=res&&res[b[0]];return `<div class="lcb ${r?(r.ok?'ok':'bad'):''}" data-b="${b[0]}"><div class="lch"><b>${b[1]}</b><span>${b[2]}</span></div>${c?`<button class="lcc" data-p="${c.id}">${esc(c.text)}</button>`:'<div class="lce">Ketuk untuk menaruh kartu</div>'}${r&&!r.ok?`<div class="lcw">${esc(r.why)}</div>`:''}</div>`}).join('')}</div>
-   <div class="lcp">${pool.map(c=>`<button class="lcc ${sel===c.id?'sel':''}" data-c="${c.id}">${esc(c.text)}</button>`).join('')}</div>
-   <div class="row" style="justify-content:flex-start;align-items:center"><button class="btn gold small" id="lcOk" ${full()?'':'disabled'}>Periksa rencana</button><span class="muted">${full()?'Semua kotak terisi.':'Isi keenam kotak dulu.'}</span></div>`;
-  mBody.querySelectorAll('[data-c]').forEach(e=>e.onclick=ev2=>{ev2.stopPropagation();sel=sel===e.dataset.c?null:e.dataset.c;Au.sfx('click');draw()});
-  mBody.querySelectorAll('.lcb').forEach(e=>e.onclick=()=>{const k=e.dataset.b;if(sel){st.placed[k]=sel;sel=null;res=null;save();Au.sfx('ok');draw()}});
-  mBody.querySelectorAll('[data-p]').forEach(e=>e.onclick=ev2=>{ev2.stopPropagation();const k=e.parentElement.dataset.b;if(sel){st.placed[k]=sel;sel=null}else delete st.placed[k];res=null;save();Au.sfx('click');draw()});
-  mBody.querySelector('#lcOk').onclick=check};
+ const IK=['⚠️','👥','💡','📣','💰','🧾'];
+ const tanya=async(n,awal)=>{const b=BLOK[n],k=b[0],lain=BLOK[(n+1)%6][0],pil=[k+'S',k+'W',lain+'S'].sort((x,y)=>rnd(seed+x.charCodeAt(0)*7+x.charCodeAt(x.length-1)+n)-rnd(seed+y.charCodeAt(0)*7+y.charCodeAt(y.length-1)+n));
+  const c=await say('Pak Kades',awal+IK[n]+' '+b[1]+' ('+(n+1)+'/6)\n'+b[2],pil.map(id=>byId(id).text));st.placed[k]=pil[c];if(res)delete res[k];save()};
+ const papan=lulus=>{const salah=lulus||!res?[]:BLOK.map((b,n)=>n).filter(n=>res[BLOK[n][0]]&&!res[BLOK[n][0]].ok);
+  const spanduk=lulus?`<div class="hasil lolos">🎉 RENCANA LOLOS<span>${pr.done.L4?'Kamu siap membuka toko.':'Selanjutnya: siapkan pasokan dan tenaga di Gudang.'}</span></div>`:salah.length?`<div class="hasil gagal">⛔ BELUM LOLOS<span>${salah.length} catatan merah harus diperbaiki. Minimal 5 dari 6 tepat.</span></div>`:'';
+  Au.sfx('tempel');openModal('Papan Rencana Usahamu',spanduk+`<div class="papan ${salah.length?'ulang':''}">${BLOK.map((b,n)=>{const c=byId(st.placed[b[0]]),r=res&&res[b[0]];return `<button class="nota ${r?(r.ok?'ok':'bad'):''}" data-n="${n}" style="--d:${n*.12}s" ${lulus?'disabled':''}><b>${IK[n]} ${b[1]}</b><span>${esc(c.text)}</span>${r&&!r.ok?`<small>${esc(r.why)}</small>${lulus?'':'<u>✎ Ketuk untuk perbaiki</u>'}`:''}${r?`<em>${r.ok?'✓':'✗'}</em>`:''}</button>`}).join('')}</div>
+   <p class="muted" style="text-align:center">${lulus?'Rencana ini jadi peganganmu saat membuka Toko Kamu.':'Ketuk catatan untuk membahasnya lagi dengan Pak Kades.'}</p>
+   <div class="row" style="justify-content:center"><button class="btn gold small" id="lcOk">${lulus?(pr.done.L4?'Ke Toko Kamu':'Lanjut ke Gudang'):salah.length?'Perbaiki '+salah.length+' yang salah':res?'Periksa lagi':'Periksa rencana'}</button></div>`,m=>{
+    m.querySelectorAll('[data-n]').forEach(e=>e.onclick=async()=>{closeModal();await tanya(+e.dataset.n,'Mari kita bahas lagi.\n');papan()});
+    m.querySelector('#lcOk').onclick=lulus?closeModal:salah.length?async()=>{closeModal();for(const n of salah)await tanya(n,'Yang ini belum pas. '+res[BLOK[n][0]].why+'\n');papan()}:check});modal.querySelector('.panel').classList.add('wide')};
  const check=()=>{st.attempts++;res={};let ok=0;
   BLOK.forEach(b=>{const k=b[0],c=byId(st.placed[k]);let r={ok:false,why:''};
    if(c.blok===k&&c.strong){r.ok=true;ok++}else if(c.blok===k)r.why=c.why;else r.why=c.strong?'Kartu ini bagus, tetapi cocoknya di kotak "'+nm(c.blok)+'".':c.why;res[k]=r});
   ev(3,'canvas',JSON.stringify({benar:ok,percobaan:st.attempts}));tpSet(3,ok>=5?2:1);save();updateHUD();
-  if(ok>=5){if(!pr.done.L3){pr.done.L3=true;gain({rep:1});Au.sfx('coin')}
-   mBody.innerHTML=`<h3>${ok===6?'Rencana usahamu lengkap dan masuk akal.':'Rencanamu sudah kuat ('+ok+' dari 6 kotak tepat).'}</h3><div class="lc">${BLOK.map(b=>{const c=byId(st.placed[b[0]]);return `<div class="lcb ${res[b[0]].ok?'ok':'bad'}"><div class="lch"><b>${b[1]}</b></div><div class="lcc" style="cursor:default">${esc(c.text)}</div>${res[b[0]].ok?'':`<div class="lcw">${esc(res[b[0]].why)}</div>`}</div>`}).join('')}</div>
-    <p>Rencana ini jadi pegangan saat membuka Toko Kamu. Kalau situasi berubah, lean canvas boleh diperbarui.</p><div class="row" style="margin-top:12px"><button class="btn gold small" id="lcDone">Ke Toko Kamu</button>${ok<6?'<button class="btn ghost small" id="lcFix" style="color:#fff">Perbaiki dulu</button>':''}</div>`;
-   mBody.querySelector('#lcDone').onclick=closeModal;const f=mBody.querySelector('#lcFix');if(f)f.onclick=()=>{res=null;draw()}}
-  else{Au.sfx('bad');draw();toast(ok+' dari 6 kotak tepat. Perbaiki yang merah.')}};
- openModal('Kantor Rencana: Lean Canvas','',()=>{});modal.querySelector('.panel').classList.add('wide');draw()}
+  const lulus=ok>=5;if(lulus){if(!pr.done.L3){pr.done.L3=true;gain({rep:1});Au.sfx('coin')}}
+  closeModal();papan(lulus);Au.sfx(lulus?'win':'lose');toast(lulus?(ok===6?'Rencana usahamu lengkap!':'Rencanamu sudah kuat: '+ok+' dari 6 tepat.'):ok+' dari 6 tepat. Perbaiki yang merah.')};
+ (async()=>{if(!full()){let awal='Ayo kita susun rencana usahamu. Bapak tanya, kamu jawab.\n';
+   for(let n=0;n<6;n++)if(!st.placed[BLOK[n][0]]){await tanya(n,awal);awal='Oke, Bapak catat.\n'}
+   await say('Pak Kades','Sudah lengkap. Coba lihat papan rencanamu.')}
+  papan()})()}
 const EVT=[{n:'Cuaca cerah, desa ramai.',dem:1.25,hpp:1},{n:'Hujan deras, pembeli sedikit.',dem:.6,hpp:1},{n:'Harga bahan naik 30%.',dem:1,hpp:1.3},{n:'Ada festival desa, pengunjung banyak.',dem:1.5,hpp:1},{n:'Hari biasa, tidak ada kejadian khusus.',dem:1,hpp:1}];
 async function toko(){const a=cur(),pr=a.prog;
  if(!pr.peluang){await say('Toko Kamu','Tokomu belum bisa buka. Pilih peluang usaha dulu di Pasar.');return}
@@ -1440,7 +1604,7 @@ function startGame(team){const a=cur();if(!a)return;
  if(team&&(!a.tim||!a.tim.nama)){openTeam(()=>startGame(true));return}
  G.team=!!team;mode='game';Au.lagu();G.lock=false;$('#dlg').classList.remove('on');show('none');$('#hud').classList.add('on');if(touch){$('#joy').classList.add('on');$('#act').classList.add('on')}
  const p=a.prog;if(p.pos){G.x=p.pos.x;G.y=p.pos.y}else{G.x=15*TS+16;G.y=21*TS+16}G.cam.x=clamp(G.x-W/2,0,MW*TS-W);G.cam.y=clamp(G.y-H/2,0,MH*TS-H);
- buildNpcs();lastObj='';updateHUD();setMusicUI();p.play=(p.play||0)+1;ev(0,'main',team?'tim':'solo');toast('Selamat datang, '+a.nama+'!');
+ buildNpcs();G.awal={x:G.x,y:G.y};lastObj='';updateHUD();setMusicUI();p.play=(p.play||0)+1;ev(0,'main',team?'tim':'solo');toast('Selamat datang, '+a.nama+'!');
  if(team)say('Peranmu: '+a.tim.peran,'Tim '+a.tim.nama+'. Tugasmu: '+tugas(a.tim.peran)+'\nKeputusan lain ditanyakan ke teman yang memegang perannya. Ganti peran lewat tombol Jeda.');
  if(!touch)setTimeout(()=>toast('Gerak: panah/WASD · Aksi: E · Jeda: Esc'),2800)}
 function exitGame(){const a=cur();if(a){a.prog.pos={x:Math.round(G.x),y:Math.round(G.y)};save();trySync()}toTitle()}
@@ -1452,7 +1616,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;
  if(mode==='game'&&!anyOverlay()&&(e.key==='e'||e.key==='E'||e.key===' '||e.key==='Enter'))interact();
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&!/INPUT|SELECT/.test(e.target.tagName))e.preventDefault()});
 addEventListener('keyup',e=>{delete keys[e.code]});addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
-function interact(){if(G.lock||anyOverlay())return;const n=G.near;if(!n)return;Au.sfx('click');n.act()}
+function interact(){if(G.lock||anyOverlay())return;const n=G.near;if(!n)return;Au.sfx(G.npcs.some(v=>Math.hypot(v.x-G.x,v.y-G.y)<50)?'click':'door');n.act()}
 $('#prompt').addEventListener('pointerdown',e=>{e.preventDefault();interact()});
 const actB=$('#act');[actB,$('#prompt')].forEach(el=>el.addEventListener('touchend',e=>e.preventDefault()));
 actB.addEventListener('pointerdown',e=>{e.preventDefault();interact()});
