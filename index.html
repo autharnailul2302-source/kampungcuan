@@ -465,6 +465,7 @@ body:has(#dlg.on) :is(#hud,#joy,#act,#prompt){visibility:hidden}
 #hud .top{z-index:20}
 #hud .top #hName{display:inline-flex;align-items:center;gap:8px;padding-left:4px;border-radius:99px}
 .pill i.ava{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #ffc83d;background-color:var(--hc);background-repeat:no-repeat;background-size:248px 528px}
+.hp #hHari br{display:none}.hp #hHari small{display:none}#hHari small{font-size:11px}
 .hp #hud .top #hName{display:inline-flex;padding:0 4px}.hp #hName span{display:none}
 #obj.kecil{width:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
 #obj.kecil header{margin:0}#obj.kecil header span{margin:0;transform:none;display:block;padding:6px 16px}
@@ -523,6 +524,34 @@ body:has(#dlg.on) :is(#hud,#joy,#act,#prompt){visibility:hidden}
 @keyframes muncul{from{scale:2.6;opacity:0;rotate:-60deg}}
 @keyframes lompat{to{translate:0 -14px}}
 @media (prefers-reduced-motion:reduce){.konfeti{display:none}.menang .tim .hpic,.bintang i{animation:none}}
+.panel:has(.gsh){width:min(1200px,98vw)!important;max-width:98vw!important;height:94vh;max-height:94vh!important;display:flex;flex-direction:column}
+.panel:has(.gsh) #mBody{flex:1;min-height:0;max-height:none;overflow:auto;padding:0;background:#f4f7f8}
+.gsh{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:100%;color:#13232c}
+.gsh nav.tabs{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:4px;margin:0;padding:14px 10px;background:#10394b}
+.gsh nav.tabs button{text-align:left;background:none;color:#fff;border:0;border-radius:10px;padding:11px 12px}.gsh nav.tabs button.on{background:#ffc83d;color:#3b1f10}
+.gsh section{padding:16px 20px;overflow-x:auto}
+.ghead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.ghead h2{margin:0 auto 0 0;font-size:24px}
+.ghead label{display:flex;flex-direction:row;align-items:center;gap:8px}.ghead select,.ghead button,#gCari{font:700 15px "Trebuchet MS",sans-serif;padding:8px 12px;border-radius:10px;border:2px solid #b9c6cc;background:#fff;color:#13232c}
+.ghead button{cursor:pointer}#gCari{width:100%;margin-bottom:10px;user-select:text}
+.gstat{margin-bottom:12px;padding:10px 14px;border-radius:12px;background:#fff0b8;border:2px solid #d99a00}.gstat.ok{background:#e2f4da;border-color:#4caf37}
+.gstat button{margin-left:8px;font-weight:700;padding:4px 12px;border-radius:8px;border:2px solid #3b1f10;background:#ffc83d;cursor:pointer}
+.glang{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.glang button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border:2px solid #b9c6cc;border-radius:14px;background:#fff;color:#13232c;cursor:pointer;font-family:"Trebuchet MS",sans-serif}
+.glang i{font-style:normal;font-weight:900;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#10394b;color:#fff}.glang .beres{border-color:#4caf37}.glang .beres i{background:#4caf37}
+.gsh table{background:#fff}
+@media (max-width:640px){.gsh{grid-template-columns:1fr}.gsh nav.tabs{flex-direction:row;overflow-x:auto}.gsh nav.tabs button{flex:none}}
+.gate:has(.gask){padding:14px 24px 16px;border-radius:32px;background:radial-gradient(ellipse at 50% 55%,#2a1408b0 35%,#2a140800 72%)}
+.gate .ghint{font-size:20px;padding:6px 18px;border-radius:99px;background:#2a1408cc}
+#bMusic{animation:ajak 1.8s ease-in-out infinite}
+@keyframes ajak{50%{scale:1.05}}
+@media (prefers-reduced-motion:reduce){#bMusic{animation:none}}
+.lrel{position:relative}#ljalan{position:absolute;bottom:80%;left:0;width:90px;height:96px;pointer-events:none}
+#loading .tip{box-sizing:border-box;padding:12px 24px;border-radius:18px;background:#2a1408c9;border:2px solid #ffc83d;text-shadow:none}
+.gpil{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gpil button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border:3px solid #b9c6cc;border-radius:16px;background:#fff;color:#13232c;cursor:pointer;font-family:"Trebuchet MS",sans-serif}
+.gpil .on{border-color:#3b1f10;background:#ffe9a3;box-shadow:0 0 0 3px #ffc83d}.gpil i{font-style:normal;font-size:34px}
+.glist{margin:0 0 14px;padding:12px 12px 12px 34px;background:#fff;border:2px solid #b9c6cc;border-radius:12px;line-height:1.6}
+.stat small{font-size:14px;font-weight:400}
 </style>
 </head>
 <body>
@@ -545,7 +574,7 @@ body:has(#dlg.on) :is(#hud,#joy,#act,#prompt){visibility:hidden}
   <!-- 2. Loading -->
   <section id="loading" class="screen center">
     <div class="gate">
-      <div class="bar"><i id="barFill"></i></div>
+      <div class="lrel"><div class="bar"><i id="barFill"></i></div><canvas id="ljalan" width="225" height="240" aria-hidden="true"></canvas></div>
       <div class="lt" id="lt">Menyiapkan…</div>
       <div class="tip" id="tip"></div>
     </div>
@@ -816,6 +845,8 @@ async function runLoading(){const steps=[
   ['Menyiapkan layar',()=>fit()],['Memuat gambar desa',()=>loadImgs()],['Menyusun peta desa pesisir',()=>buildMap()],['Menggambar rumah, pasar, dan dermaga',()=>drawMapCanvas()],
   ['Mengundang warga desa',()=>{}],['Memuat akun dan progres',()=>{DB.accounts.forEach(a=>{a.prog=Object.assign({done:{},laba:0,rep:0,dampak:0,hari:0,tp:{},masalah:[],peluang:null,play:0,ramah:0},a.prog||{});[5,6,7].forEach(k=>{if(a.prog.tp[k]>1&&!a.prog.done['L'+k])a.prog.tp[k]=1})});save()}],['Hampir siap',()=>{}]];
  const t0=performance.now();let i=0;
+ const lc=$('#ljalan'),lx=lc.getContext('2d'),lh=heroOf(cur()),jalan=()=>{if(!lc.offsetParent)return;const t=performance.now(),bar=$('#barFill').parentNode;lc.style.left=($('#barFill').offsetWidth/bar.offsetWidth*100||0)+'%';
+  lx.clearRect(0,0,225,240);lx.drawImage(ATLAS,(Math.floor(t/160)%2?2:0)*225,lh*240,225,240,0,0,225,240);lc.style.translate='-50% '+(-Math.abs(Math.sin(t/110))*5)+'px';requestAnimationFrame(jalan)};requestAnimationFrame(jalan);
  for(const[s,f]of steps){$('#lt').textContent=s+'…';await tick();try{await f()}catch(e){console.error(e)}i++;progT=i/steps.length}
  const wait=()=>new Promise(r=>{const c=()=>{if(prog>=99.4&&performance.now()-t0>2300)r();else setTimeout(c,40)};c()});
  await wait();$('#lt').textContent='Siap!';await new Promise(r=>setTimeout(r,350));toTitle()}
@@ -948,7 +979,7 @@ function openPause(){const a=cur(),p=a.prog;G.lock=true;
   on('#pL',openBoard);on('#pS',openSettings);on('#pT',()=>openTeam(()=>{updateHUD();toast('Peranmu: '+cur().tim.peran)}));
   on('#pU',()=>{closeModal();ujian('posttest')});on('#pQ',()=>{closeModal();exitGame()})});
  tutupBuka()}
-const TIP={hName:'Profil pemain',hHari:'Hari usahamu. Bertambah setiap toko dibuka.',hKas:'Uang usahamu saat ini.',hRep:'Reputasi: kepercayaan warga.',hDmp:'Dampak baik bagi desa.',hTp:'Tujuan belajar yang sudah dicapai.',gKamus:'Kamus istilah',gMusic:'Musik dan suara',gFs:'Layar penuh',gPause:'Jeda'};
+const TIP={hName:'Profil pemain',hHari:'Hari usaha bertambah setiap kamu membuka toko. Pagi sampai malam hanya suasana desa.',hKas:'Uang usahamu saat ini.',hRep:'Reputasi: kepercayaan warga.',hDmp:'Dampak baik bagi desa.',hTp:'Tujuan belajar yang sudah dicapai.',gKamus:'Kamus istilah',gMusic:'Musik dan suara',gFs:'Layar penuh',gPause:'Jeda'};
 for(const [id,t] of Object.entries(TIP)){const e=document.getElementById(id);e.dataset.tip=t;e.removeAttribute('title');
  if(id[0]==='h'){e.tabIndex=0;e.setAttribute('role','button');e.onclick=()=>{if(G.lock||anyOverlay())return;Au.sfx('click');id==='hName'?openProfil():toast(t)};e.onkeydown=k=>{if(k.key==='Enter'){k.stopPropagation();e.onclick()}}}}
 
@@ -966,14 +997,18 @@ async function openBoard(){openModal('Papan Peringkat','<p>Memuat…</p>');
 /* ------------------------- dashboard guru ------------------------- */
 const TPN=['Konsep & peluang','Identifikasi peluang','Perencanaan usaha','Kelola sumber daya','Strategi pemasaran','Laporan keuangan','Etika & tanggung jawab','Risiko usaha','Budaya korporasi'];
 function openGuru(){
- if(!DB.guru){openModal('Dashboard Guru',`<p>Pertama kali dipakai: buat PIN guru untuk perangkat ini (minimal 4 angka).</p><div class="form"><label>PIN guru<input id="gP1" inputmode="numeric" type="password" maxlength="8"></label><label>Ulangi PIN<input id="gP2" inputmode="numeric" type="password" maxlength="8"></label><p class="err full" id="gE"></p><div class="row full"><button class="btn gold small" id="gOk">Simpan PIN</button></div></div><p class="note">PIN disimpan di perangkat ini saja. Untuk dashboard lintas perangkat, hubungkan server Google Apps Script (Pengaturan di dalam dashboard).</p>`,m=>{
+ if(!DB.guru){let pilih='ring';openModal('Kunci Dashboard Guru',`<p><b>Data siswa mana yang mau dilihat?</b></p>
+  <div class="gpil"><button data-p="ring" class="on"><i>📱</i><b>Perangkat ini saja</b><span>Hanya akun yang bermain di perangkat ini.</span></button><button data-p="set"><i>☁️</i><b>Semua siswa</b><span>Dari banyak perangkat. Perlu server Google Apps Script.</span></button></div>
+  <p class="muted">Buat PIN (4–8 angka). PIN hanya mengunci dashboard di perangkat ini dan tidak memindahkan data.</p>
+  <div class="form"><label>PIN guru<input id="gP1" inputmode="numeric" type="password" maxlength="8"></label><label>Ulangi PIN<input id="gP2" inputmode="numeric" type="password" maxlength="8"></label><p class="err full" id="gE"></p><div class="row full"><button class="btn gold small" id="gOk">Simpan PIN dan lanjut</button></div></div>`,m=>{
+  m.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pilih=b.dataset.p;m.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));Au.sfx('click')});
   m.querySelector('#gOk').onclick=async()=>{const a=m.querySelector('#gP1').value.trim(),b=m.querySelector('#gP2').value.trim();if(!/^\d{4,8}$/.test(a)){m.querySelector('#gE').textContent='PIN 4-8 angka.';return}if(a!==b){m.querySelector('#gE').textContent='PIN tidak sama.';return}
-   DB.guru={salt:Math.random().toString(36).slice(2),hash:null};DB.guru.hash=await hash(DB.guru.salt+a);save();Au.sfx('ok');dash()}});return}
+   DB.guru={salt:Math.random().toString(36).slice(2),hash:null};DB.guru.hash=await hash(DB.guru.salt+a);save();Au.sfx('ok');dash(pilih)}});return}
  openModal('Dashboard Guru',`<div class="form"><label>PIN guru<input id="gP" inputmode="numeric" type="password" maxlength="8"></label><div></div><p class="err full" id="gE"></p><div class="row full"><button class="btn gold small" id="gOk">Masuk</button></div></div>`,m=>{
   const go=async()=>{if(await hash(DB.guru.salt+m.querySelector('#gP').value.trim())===DB.guru.hash){Au.sfx('ok');dash()}else{m.querySelector('#gE').textContent='PIN salah.';Au.sfx('bad')}};
   m.querySelector('#gOk').onclick=go;m.querySelector('#gP').onkeydown=e=>{if(e.key==='Enter')go()};m.querySelector('#gP').focus()})}
-function dash(){let tab='ring',kf='',remote=null,remoteK=null;
- const data=()=>{let s=remote||DB.accounts.map(a=>({id:a.id,nama:a.nama,kelas:a.kelas,tim:a.tim&&a.tim.nama,peran:a.tim&&a.tim.peran,bidang:a.bidang,hari:a.prog.hari,laba:a.prog.laba,rep:a.prog.rep,dampak:a.prog.dampak,tp:a.prog.tp||{},skor:skor(a),last:a.last,guest:a.guest}));return kf?s.filter(x=>x.kelas===kf):s};
+function dash(awal){let tab=awal||'ring',kf='',remote=null,remoteK=null;
+ const data=()=>{let s=remote||DB.accounts.map(a=>({id:a.id,nama:a.nama,kelas:a.kelas,tim:a.tim&&a.tim.nama,peran:a.tim&&a.tim.peran,bidang:a.bidang,hari:a.prog.hari,laba:a.prog.laba,rep:a.prog.rep,dampak:a.prog.dampak,tp:a.prog.tp||{},skor:skor(a),last:a.last,guest:a.guest,pre:a.pretest&&a.pretest.benar,post:a.posttest&&a.posttest.benar}));return kf?s.filter(x=>x.kelas===kf):s};
  const kelasList=()=>[...new Set([...(DB.kelas||[]).map(k=>k.kode),...DB.accounts.map(a=>a.kelas).filter(Boolean),...(remote||[]).map(x=>x.kelas).filter(Boolean)])];
  const sym=v=>'<i class="tpd t'+(v>=2?2:v===1?1:0)+'"></i>';
  const timList={};
@@ -993,15 +1028,24 @@ function dash(){let tab='ring',kf='',remote=null,remoteK=null;
    <p class="muted"><i class="tpd t2"></i> tercapai · <i class="tpd t1"></i> sedang dikerjakan · <i class="tpd"></i> belum. TP1 Konsep & peluang · TP2 Identifikasi peluang · TP3 Perencanaan usaha · TP4 Sumber daya · TP5 Pemasaran · TP6 Laporan keuangan · TP7 Etika & tanggung jawab sosial · TP8 Risiko · TP9 Budaya korporasi.</p>`;
   if(tab==='kel')body=`<div class="form"><label>Nama kelas<input id="kN" maxlength="20" placeholder="mis. XI TKJ 1"></label><div style="display:flex;align-items:flex-end"><button class="btn gold small" id="kAdd">Buat kode kelas</button></div></div>
    <table><tr><th>Kode</th><th>Nama kelas</th><th class="c">Akun</th><th>Tautan siswa</th></tr>${(remoteK||(DB.kelas||[]).map(k=>({kode:k.kode,nama:k.nama,jumlah:DB.accounts.filter(a=>a.kelas===k.kode).length}))).map(k=>`<tr><td><b>${esc(k.kode)}</b></td><td>${esc(k.nama)}</td><td class="c">${k.jumlah}</td><td><button class="btn ghost small xs" data-ln="${esc(k.kode)}" style="color:#0b2a3a;border-color:#0b2a3a">Salin tautan</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">Belum ada kelas.</td></tr>'}</table><p class="muted">Bagikan <b>tautan siswa</b> (tombol Salin tautan): alamat server dan kode kelas terisi otomatis di perangkat siswa, jadi peringkat dan dashboard terisi dari semua perangkat. Hanya alamat Google Apps Script yang diterima. ${apiUrl()&&DB.apiKey?'Kelas baru juga didaftarkan ke server.':'Tanpa server, kelas hanya tercatat di perangkat ini.'}</p>`;
-  if(tab==='set')body=`<div class="form"><label class="full">Alamat web app Google Apps Script<input id="sU" value="${esc(DB.api||'')}" placeholder="https://script.google.com/macros/s/.../exec"></label><label class="full">Kode guru server<input id="sK" type="password" value="${esc(DB.apiKey||'')}" placeholder="kode dari fungsi setup() di Apps Script"></label><div class="row full"><button class="btn gold small" id="sSave">Simpan</button><button class="btn teal small" id="sTest">Uji dan tarik data</button></div><p class="err full" id="sE"></p></div><p class="note">Kosong = mode lokal: dashboard hanya menampilkan akun di perangkat ini. Saat alamat diisi dan online, progres siswa dikirim ke Google Sheets dan dashboard menarik data semua perangkat.</p>`;
-  mBody.innerHTML=`<div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</button>`).join('')}</div>
-   <div class="row" style="justify-content:flex-start;margin-bottom:12px;align-items:center"><label style="flex-direction:row;align-items:center;gap:10px">Kelas<select id="kf" style="height:44px;font-size:17px"><option value="">Semua</option>${kelasList().map(k=>`<option ${k===kf?'selected':''}>${esc(k)}</option>`).join('')}</select></label><button class="btn ghost small xs" id="csv" style="color:#fff">Unduh CSV</button><span class="muted">${remote?'Data dari server':'Data lokal: akun di perangkat ini'}</span></div>${body}`;
+  if(tab==='set')body=`<ol class="glist"><li>Buka Google Sheets baru, lalu <b>Ekstensi → Apps Script</b>.</li><li>Tempel isi <b>Code.gs</b>, simpan, lalu jalankan fungsi <b>setup</b> sekali.</li><li>Salin <b>kode guru</b> dari log eksekusi.</li><li><b>Deploy → New deployment → Web app</b>. Jalankan sebagai <b>saya</b>, akses <b>siapa saja</b>.</li><li>Tempel alamat dan kode di bawah, simpan, lalu buat kelas dan bagikan tautan siswa.</li></ol><div class="form"><label class="full">Alamat web app Google Apps Script<input id="sU" value="${esc(DB.api||'')}" placeholder="https://script.google.com/macros/s/.../exec"></label><label class="full">Kode guru server<input id="sK" type="password" value="${esc(DB.apiKey||'')}" placeholder="kode dari fungsi setup() di Apps Script"></label><div class="row full"><button class="btn gold small" id="sSave">Simpan</button><button class="btn teal small" id="sTest">Uji dan tarik data</button></div><p class="err full" id="sE"></p></div><p class="note">Kosong = mode lokal: dashboard hanya menampilkan akun di perangkat ini. Saat alamat diisi dan online, progres siswa dikirim ke Google Sheets dan dashboard menarik data semua perangkat.</p>`;
+  const srv=!!(apiUrl()&&DB.apiKey),adaKelas=(remoteK||DB.kelas||[]).length>0,IKON={ring:'📊',sis:'🧑‍🎓',tim:'👥',tp:'🎯',kel:'🏫',set:'⚙️'};
+  const rata=f=>{const v=d.map(x=>x[f]).filter(v=>typeof v==='number');return v.length?(v.reduce((s,x)=>s+x,0)/v.length).toFixed(1)+' <small>('+v.length+' siswa)</small>':'–'};
+  const langkah=[['set',srv,'Hubungkan server','Agar nilai dari perangkat siswa masuk ke sini.'],['kel',adaKelas,'Buat kelas','Dapatkan kode kelas.'],['kel',n>0,'Bagikan tautan','Salin tautan siswa, lalu minta mereka bermain.']];
+  const panduan=tab==='ring'&&!(srv&&adaKelas&&n)?`<h3>Mulai dari sini</h3><div class="glang">${langkah.map((l,i)=>`<button data-go="${l[0]}" class="${l[1]?'beres':''}"><i>${l[1]?'✓':i+1}</i><b>${l[2]}</b><span>${l[3]}</span></button>`).join('')}</div>`:'';
+  const uji=tab==='ring'?`<div class="stat"><div><b>${rata('pre')}</b><span>rata-rata pretest (dari 9)</span></div><div><b>${rata('post')}</b><span>rata-rata posttest (dari 9)</span></div></div>${remote&&n&&!d.some(x=>'pre' in x)?'<p class="muted">Nilai tes belum terkirim server. Pasang Code.gs versi 1.2.0.</p>':''}`:'';
+  mBody.innerHTML=`<div class="gsh"><nav class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?'on':''}">${IKON[t[0]]} ${t[1]}</button>`).join('')}</nav><section>
+   <div class="ghead"><h2>${tabs.find(t=>t[0]===tab)[1]}</h2><label>Kelas <select id="kf"><option value="">Semua</option>${kelasList().map(k=>`<option ${k===kf?'selected':''}>${esc(k)}</option>`).join('')}</select></label><button id="csv">⬇ Unduh CSV</button></div>
+   ${srv?`<div class="gstat ok">${remote?'✅ Data dari server':'⏳ Server diatur, data server belum dimuat. Yang tampil: akun di perangkat ini.'}</div>`:'<div class="gstat">⚠️ <b>Server belum tersambung.</b> Nilai siswa dari perangkat lain tidak muncul di sini. <button data-go="set">Hubungkan</button></div>'}
+   ${panduan}${['sis','tp'].includes(tab)?'<input id="gCari" type="search" placeholder="Cari nama atau kelas…" aria-label="Cari siswa">':''}${body}${uji}</section></div>`;
+  mBody.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;Au.sfx('click');render()});
+  const cari=mBody.querySelector('#gCari');if(cari)cari.oninput=()=>mBody.querySelectorAll('section tr').forEach((r,i)=>{if(i)r.hidden=!r.textContent.toLowerCase().includes(cari.value.toLowerCase())});
   mBody.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;Au.sfx('click');render();if(tab==='tim')segarkan()});
   const tmS=mBody.querySelector('#tmS');if(tmS){tmS.onclick=async()=>{try{const j=await api('tim_simpan',{token:DB.apiKey,kelas:kf,daftar:mBody.querySelector('#tmD').value.split('\n')});toast(j.ok?'Daftar tim tersimpan':'Server menolak: '+j.error);if(j.ok)segarkan()}catch(e){toast('Butuh server dan internet')}};mBody.querySelector('#tmR').onclick=segarkan}
   mBody.querySelectorAll('[data-lp]').forEach(b=>b.onclick=async()=>{try{const j=await api('tim_lepas',{token:DB.apiKey,id:b.dataset.lp});toast(j.ok?'Peran dilepas':'Server menolak: '+j.error);segarkan()}catch(e){toast('Butuh server dan internet')}});
   mBody.querySelectorAll('[data-ln]').forEach(b=>b.onclick=async()=>{const l=linkSiswa(b.dataset.ln);try{await navigator.clipboard.writeText(l);toast('Tautan disalin')}catch(e){prompt('Salin tautan ini:',l)}});
   mBody.querySelector('#kf').onchange=e=>{kf=e.target.value;render();if(tab==='tim')segarkan()};
-  mBody.querySelector('#csv').onclick=()=>{const rows=[['nama','kelas','tim','peran','hari','laba','reputasi','dampak','skor',...TPN.map((t,i)=>'TP'+(i+1))]].concat(data().map(x=>[x.nama,x.kelas||'',x.tim||'',x.peran||'',x.hari,x.laba,x.rep,x.dampak,x.skor,...TPN.map((t,i)=>x.tp[i+1]||0)]));
+  mBody.querySelector('#csv').onclick=()=>{const rows=[['nama','kelas','tim','peran','hari','laba','reputasi','dampak','skor',...TPN.map((t,i)=>'TP'+(i+1)),'pretest','posttest']].concat(data().map(x=>[x.nama,x.kelas||'',x.tim||'',x.peran||'',x.hari,x.laba,x.rep,x.dampak,x.skor,...TPN.map((t,i)=>x.tp[i+1]||0),x.pre??'',x.post??'']));
    const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='kampung-cuan-hasil.csv';document.body.appendChild(a);a.click();a.remove()};
   const ka=mBody.querySelector('#kAdd');if(ka)ka.onclick=async()=>{const nm=mBody.querySelector('#kN').value.trim();if(nm.length<2)return;let k;do{k='KIK-'+(1000+Math.floor(Math.random()*9000))}while(DB.kelas.some(x=>x.kode===k));DB.kelas.push({kode:k,nama:nm,created:Date.now()});save();Au.sfx('ok');
    if(apiUrl()&&DB.apiKey){try{const j=await api('kelas_buat',{token:DB.apiKey,kode:k,nama:nm});toast(j&&j.ok?'Kelas '+k+' terdaftar di server':'Server menolak: '+((j&&j.error)||'?'))}catch(e){toast('Kelas tersimpan lokal; server tidak terjangkau')}}else toast('Kelas '+k+' dibuat');render()};
@@ -1232,7 +1276,11 @@ function updateObj(ob){const a=cur();let txt=ob?ob.txt:'',slot='',hit='';
  const t=txt||slot?`<header><span>Misi</span>${hit?`<em>${hit}</em>`:''}</header><p>${txt}</p>${slot}`:'';
  if(t!==lastObj){lastObj=t;const o=$('#obj');o.innerHTML=t;o.hidden=!t;o.onclick=()=>o.classList.toggle('kecil');o.classList.remove('baru','kecil');void o.offsetWidth;o.classList.add('baru')}}
 const meter=(ico,nama,v)=>`<i>${ico}</i><span><small>${nama}</small> ${v}<em><u style="width:${clamp(v*2,0,100)}%"></u></em></span>`;
-function updateHUD(){const a=cur();if(!a)return;const p=a.prog,tp=tpCount(a);$('#hName').innerHTML=`<i class="ava" style="--hc:${HERO[heroOf(a)][1]};background-image:url(${ATLAS.src});background-position:-9px ${-heroOf(a)*66-3}px"></i><span>${esc(a.nama+(G.team&&a.tim?' · '+a.tim.peran:''))}</span>`;$('#hHari').textContent='Hari '+Math.max(1,p.hari||1);
+let lastJam='';
+function tulisHari(){const a=cur();if(!a)return;const j=jam(),w=j<40?['🌅','Pagi']:j<170?['☀️','Siang']:j<210?['🌇','Sore']:j<285?['🌙','Malam']:['🌅','Pagi'],t=w[1]+'|'+Math.max(1,a.prog.hari||1);
+ if(t===lastJam)return;lastJam=t;$('#hHari').innerHTML=`<i>${w[0]}</i><span><small>Hari usaha ${Math.max(1,a.prog.hari||1)}</small><br>${w[1]}</span>`}
+setInterval(()=>{if(mode==='game')tulisHari()},1000);
+function updateHUD(){const a=cur();if(!a)return;const p=a.prog,tp=tpCount(a);$('#hName').innerHTML=`<i class="ava" style="--hc:${HERO[heroOf(a)][1]};background-image:url(${ATLAS.src});background-position:-9px ${-heroOf(a)*66-3}px"></i><span>${esc(a.nama+(G.team&&a.tim?' · '+a.tim.peran:''))}</span>`;lastJam='';tulisHari();
  $('#hKas').innerHTML='<i class="koin">Rp</i><span><small>Kas</small>'+esc(rp(500000+p.laba).replace(/^Rp\s*/,''))+'</span>';
  $('#hRep').innerHTML=meter('★','Reputasi',p.rep);$('#hDmp').innerHTML=meter('♥','Dampak',p.dampak);
  $('#hTp').innerHTML=`<span><small>TP</small> ${tp}/9<em class="seg">${Array.from({length:9},(_,n)=>`<u class="${n<tp?'on':''}"></u>`).join('')}</em></span>`}
@@ -1658,14 +1706,12 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.
  wd.insertAdjacentHTML('beforeend','<div class="skybg"></div>');
  lay('bg_1_langit','drift',16,34);lay('bg_2_gunung','drift',9,42,-6);
  mk('sea',0,0,W,0).style.cssText+=';top:27.5%;height:72.5%;background:linear-gradient(#19cffb,#0fb0f2 40%,#02a6f3 75%,#0a78c0)';
- [[372,'0s',70],[440,'-9s',50],[505,'-4s',34]].forEach(([y,d,t],i)=>{const e=mk('sea',0,y,W,84);e.style.cssText+=`;--t:${t}s;--w:${84*880/73}px;opacity:${.9-i*.1}`});
+ [[372,'0s',70],[440,'-9s',50],[505,'-4s',34]].forEach(([y,d,t],i)=>{const e=mk('sea',0,y,W,84);e.style.cssText+=`;--t:${t}s;--w:${84*880/73}px;opacity:${.9-i*.1};-webkit-mask-image:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 40%,#000 60%,transparent)`});
  /* perahu nelayan berlayar pelan di laut belakang pulau (menghadap kiri, jalan ke kiri) */
  const dec=(n,x,y,w,idle,a,t,d,org)=>{const e=add(n,x,y,w,'fade',.5,idle,a,t,d);e.classList.add('bgl');if(org)e.firstChild.style.transformOrigin=org;return e};
  const bt=dec('boat',1700,236,150,'sail',0,90,-40);bt.firstChild.style.setProperty('--x','-1350%');
  const bt2=dec('boat',-200,262,86,'sail',0,130,-70);bt2.firstChild.style.cssText+=';--x:2900%;transform:scaleX(-1)';
  lay('bg_3_pulau','drift',6,48,-12);lay('bg_4b_lantai');lay('bg_4_dermaga');
- dec('bunting',92,386,330,'sway',1.6,3.6,0,'50% 0');
- dec('bunting',1010,440,300,'sway',1.4,4.2,-1.5,'50% 0');
  lay('bg_5_depan');
  /* semak dan rumput yang bergoyang tertiup angin */
  [['bushA',1236,592,190,1.2,4.4],['bush2',20,628,140,1.5,3.8],['g1',330,640,70,4,2.6],['g2',1470,650,62,4,3.1],['g3',-6,720,56,4,2.8],['g1',1120,628,60,4,3.4],['g2',250,615,54,4,2.9],['g3',1560,610,60,4,3.3]].forEach(([n,x,y,w,a,t],i)=>dec(n,x,y,w,'sway',a,t,-i*.7,'50% 100%'));
