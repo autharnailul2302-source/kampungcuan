@@ -600,6 +600,31 @@ button.gbalas{cursor:pointer}button.gbalas:is(:hover,:focus-visible){border-colo
 #intro .lubang{position:absolute;border:4px solid #ffd12e;border-radius:16px;box-shadow:0 0 0 200vmax #000a;animation:denyutan 1s ease-in-out infinite alternate}
 #intro .gelap{position:absolute;inset:0;background:#000a}@keyframes denyutan{to{border-color:#fff}}
 #intro .balon{position:absolute;left:50%;top:55%;translate:-50% -50%;width:min(440px,90vw);box-sizing:border-box;padding:14px 20px;border-radius:20px;background:#fff7e6;color:#13232c;border:4px solid #3b1f10;text-align:center;font-size:18px}
+.bkmaju{display:flex;gap:4px;margin-bottom:8px}.bkmaju u{flex:1;height:8px;border-radius:4px;background:#0002}.bkmaju .on{background:#2e9b3a}.bkmaju .kini{background:#ffc83d}
+.struk{max-width:380px;margin:0 auto;padding:12px 18px 16px;background:#fff;color:#13232c;text-align:center;border:2px dashed #3b1f10;box-shadow:0 8px 0 -2px #0002;font-size:19px;animation:turun .4s}.struk small{display:block;font-size:12px;opacity:.6}
+@keyframes turun{from{translate:0 -40px;opacity:0}}
+.bktanya{text-align:center;margin:8px 0;font-weight:900}
+.laci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.laci.tegak{grid-template-columns:1fr}
+.laci button{padding:10px 8px;border:3px solid #3b1f10;border-radius:14px;background:#ffe9a3;color:#3b1f10;box-shadow:0 5px 0 #3b1f10;font:900 16px "Trebuchet MS",sans-serif;cursor:pointer;margin-bottom:5px}
+.laci button:active{translate:0 4px;box-shadow:0 1px 0 #3b1f10}.laci i{display:block;font-style:normal;font-size:30px}
+.bukukas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border:4px solid #6b3f1d;border-radius:12px;background:#fffdf5;color:#13232c}
+.bukukas>div{min-height:70px;padding:6px 8px;border-left:2px solid #c9a477}.bukukas>div:first-child{border:0}.bukukas h4{margin:0 0 4px;text-align:center;font-size:14px}.bukukas p{margin:3px 0;font-size:12px;animation:tempel .3s}.bukukas .ok{color:#1d7a2a}.bukukas .bad{color:#a11d0d}
+.cap{width:max-content;margin:6px auto;padding:6px 22px;border:5px solid;border-radius:12px;rotate:-6deg;font-size:30px;font-weight:900;animation:tempel .3s}.cap.ok{color:#1d7a2a}.cap.cukup{color:#a86a00}.cap.bad{color:#c22b17}
+.kalku{max-width:420px;margin:0 auto 10px;padding:10px;border-radius:18px;background:#10394b;color:#fff;text-align:center}.kalku>div{margin-top:6px;padding:6px 14px;border-radius:10px;background:#dff3d8;color:#13232c}.kalku p{display:flex;justify-content:space-between;margin:4px 0}.kalku .total{border-top:3px solid #13232c;padding-top:4px;font-size:22px}
+.obrol{display:flex;gap:10px;align-items:center;margin-bottom:10px}.obrol i{font-style:normal;font-size:44px}.obrol p{margin:0;padding:10px 16px;border:3px solid #3b1f10;border-radius:16px;background:#fff;color:#13232c}
+.kmp{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:6px 14px;border-radius:99px;background:#10394b;color:#fff}
+.papanp{display:flex;gap:14px;align-items:center;padding:12px 16px;border:6px solid #6b3f1d;border-radius:14px;background:#fff3b0;color:#13232c}.papanp>i{font-style:normal;font-size:52px}
+.iklan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.iklan button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border:4px solid #3b1f10;border-radius:18px;background:#fff;color:#13232c;box-shadow:0 6px 0 #3b1f10;margin-bottom:6px;font:700 15px "Trebuchet MS",sans-serif;cursor:pointer;animation:tempel .35s var(--d) backwards}
+.iklan button:is(:hover,:focus-visible){background:#ffeaf5;translate:0 -4px}.iklan i{font-style:normal;font-size:40px}.iklan span{flex:1}.iklan em{font-style:normal;padding:4px 14px;border-radius:99px;background:#c0267a;color:#fff}
+.ramai{display:flex;justify-content:center;align-items:flex-end;height:104px;border:4px solid #3b1f10;border-radius:18px;background:linear-gradient(#bfe6ff 60%,#d8c29a 60%);overflow:hidden}
+.ramai span{width:64px;animation:masukr .5s backwards}.ramai .hpic{width:64px}.ramai.sepi{background:#c7ced4;align-items:center;color:#13232c}
+@keyframes masukr{from{translate:240px 0;opacity:0}}
+.percaya{display:flex;gap:10px;align-items:center;margin-bottom:10px;padding:6px 14px;border-radius:99px;background:#10394b;color:#fff}.percaya em{flex:1;height:12px;border-radius:6px;background:#0006;overflow:hidden}.percaya u{display:block;height:100%;background:#8bd450;transition:width .6s}
+.sidang{display:flex;gap:14px;align-items:flex-end;margin-bottom:12px}.tamu{flex:none;width:110px;text-align:center}.tamu .hpic{max-width:100px;margin:auto;animation:napas 2.4s ease-in-out infinite;transform-origin:50% 100%}.tamu b{display:block;font-size:12px}
+.tamu.senang .hpic{animation:lompat .6s ease-in-out infinite alternate}.tamu.kecewa .hpic{filter:grayscale(.8);animation:goyang .6s}
+.kata{flex:1;padding:12px 18px;border:4px solid #3b1f10;border-radius:20px 20px 20px 4px;background:#fff;color:#13232c;line-height:1.5;animation:tempel .3s}
+.jawab{display:grid;gap:10px}.jawab button{display:flex;gap:10px;margin-left:40px;padding:10px 16px;border:3px solid #1d6f86;border-radius:20px 20px 4px 20px;background:#e3f6fb;color:#13232c;text-align:left;font:700 15px "Trebuchet MS",sans-serif;cursor:pointer;animation:tempel .3s var(--d) backwards}.jawab button:is(:hover,:focus-visible){background:#ffe9a3;border-color:#3b1f10}
 </style>
 </head>
 <body>
@@ -1607,11 +1632,13 @@ function runQuiz(o){const a=cur(),seed=a.created%9973,qs=o.qs;let sc=0,picks=[];
  const head=(i)=>`<div class="tabs"><button class="on">${i<0?'Mulai':'Soal '+(i+1)+' dari '+qs.length}</button></div>`;
  const q=i=>{const Q=qs[i],ord=Q.o.map((_,k)=>k).sort((x,y)=>rnd(seed+i*31+x*7+o.salt)-rnd(seed+i*31+y*7+o.salt));
   mBody.innerHTML=head(i)+`<div class="note" style="margin-bottom:14px"><b>${esc(Q.t)}</b> ${esc(Q.s)}</div><h3 style="margin-top:0">${esc(Q.q||'Apa keputusanmu?')}</h3><div class="list">${ord.map(k=>`<button class="card" data-o="${k}"><span class="nm" style="font-size:18px;font-weight:800">${esc(Q.o[k][0])}</span></button>`).join('')}</div>`;
+  if(o.tampil)mBody.innerHTML=o.tampil(i,Q,ord,picks);
   mBody.querySelectorAll('[data-o]').forEach(bt=>bt.onclick=()=>{const c=Q.o[+bt.dataset.o],best=Q.o.reduce((m,x)=>x[1]>m[1]?x:m);sc+=c[1];picks.push(c[1]);Au.sfx(c[1]===2?'coin':c[1]===1?'ok':'bad');
    mBody.innerHTML=head(i)+`<h3 style="margin-top:0">${c[1]===2?'Pilihan terbaik':c[1]===1?'Cukup, tetapi ada yang lebih baik':'Kurang tepat'}</h3><p>${esc(c[2])}</p>${c[1]<2?`<p class="note"><b>Yang lebih baik:</b> ${esc(best[0])}. ${esc(best[2])}</p>`:''}<div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn gold small" id="qGo">${i<qs.length-1?'Soal berikutnya':'Lihat hasil'}</button></div>`;
+   if(o.umpan)mBody.innerHTML=o.umpan(i,Q,c,best,picks,mBody.querySelector('#qGo').parentNode.outerHTML);
    mBody.querySelector('#qGo').onclick=()=>i<qs.length-1?q(i+1):end()})};
  const end=()=>{const max=qs.length*2,pass=sc>=o.pass,first=!a.prog.done[o.lvl];o.done(sc,max,pass,first,picks);ev(o.ev[0],o.ev[1],JSON.stringify({skor:sc,dari:max,pilihan:picks}));save();updateHUD();Au.sfx(pass?'coin':'bad');
-  mBody.innerHTML=`<h3>Hasil: ${sc} dari ${max}</h3><p>${esc(pass?o.good:o.weak)}</p>${o.extra?o.extra(sc,max,pass,first):''}<div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn gold small" id="qEnd">Selesai</button><button class="btn ghost small" id="qAg" style="color:#fff">Ulangi</button></div>`;
+  mBody.innerHTML=`<div class="hasil ${pass?'lolos':'gagal'}">${pass?'🎉 TUNTAS':'⛔ BELUM TUNTAS'}<span>Skor ${sc} dari ${max}. Minimal ${o.pass}.</span></div>${o.akhir?o.akhir(picks):''}<p>${esc(pass?o.good:o.weak)}</p>${o.extra?o.extra(sc,max,pass,first):''}<div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn gold small" id="qEnd">Selesai</button><button class="btn ghost small" id="qAg" style="color:#fff">Ulangi</button></div>`;
   mBody.querySelector('#qEnd').onclick=closeModal;mBody.querySelector('#qAg').onclick=()=>{sc=0;picks=[];q(0)};
   if(o.after)o.after(sc,max,pass)};
  openModal(o.title,'',()=>{});modal.querySelector('.panel').classList.add('wide');
@@ -1651,20 +1678,45 @@ function qsTim(a,peran){const R={Direktur:['Seorang anggota membuat kesalahan da
 async function promo(){const a=cur(),pr=a.prog;
  if(!pr.done.L3){await say('Papan Promosi','Susun dulu rencana usahamu di Kantor Rencana. Promosi baru bermakna kalau kamu tahu siapa pelangganmu.');return}
  if(!pr.promo)await say('Papan Promosi','Promosi bukan sekadar pasang iklan: pilih saluran yang tepat untuk pelanggan yang tepat, dengan anggaran yang terbatas. Hadapi enam situasi.');pr.promo=pr.promo||{best:0};
- runQuiz({title:'Papan Promosi: Strategi Pemasaran',intro:'Setiap situasi memberi tiga pilihan. Belajarlah dari alasannya, bukan hanya dari skornya. Tuntas bila skor minimal 8 dari 12.',qs:qsPromo(a),pass:8,lvl:'L5',salt:5,ev:[5,'promosi'],
+ runQuiz({title:'Papan Promosi: Strategi Pemasaran',intro:'Setiap situasi memberi tiga pilihan. Belajarlah dari alasannya, bukan hanya dari skornya. Tuntas bila skor minimal 8 dari 12.',qs:qsPromo(a),pass:8,lvl:'L5',...gayaPromo(),salt:5,ev:[5,'promosi'],
   good:'Promosimu tepat sasaran dan hemat biaya.',weak:'Beberapa pilihan masih kurang tepat. Ulangi untuk melatih memilih saluran.',
   done:(sc,max,pass,first)=>{pr.promo.best=Math.max(pr.promo.best,sc);tpSet(5,pr.promo.best>=8?2:1);if(first&&pass){pr.done.L5=true;gain({rep:1})}},
   extra:(sc,max,pass)=>pass?`<p class="note"><b>Efek di gim:</b> promosi di Toko Kamu sekarang lebih efektif (+10% permintaan) karena kamu paham cara memilih saluran.</p>`:''})}
+function gayaPromo(){const AD=[['📱','Jangkau pelajar'],['⚓','Wisatawan dermaga'],['🎨','Bangun merek'],['💰','Atur anggaran'],['🤝','Pelanggan setia'],['📊','Ukur hasil']];
+ const ikon=t=>/sosial|unggah|foto|ponsel/i.test(t)?'📱':/spanduk|poster|papan|brosur/i.test(t)?'🪧':/TV|iklan/i.test(t)?'📺':/logo|slogan|warna|nama/i.test(t)?'🎨':/banding|hitung|jumlah|angka/i.test(t)?'📊':/teman|mulut|ulasan|pelanggan/i.test(t)?'🗣️':'📣';
+ const fans=p=>20+p.reduce((s,v)=>s+(v||0)*40,0);
+ const atas=(i,n,p)=>`<div class="kmp"><span>${AD[i%6][0]} Misi ${i+1}/${n}: <b>${AD[i%6][1]}</b></span><span>👥 ${fans(p)} penggemar</span></div>`;
+ return {tampil:(i,Q,ord,picks)=>atas(i,6,picks)+`<div class="papanp"><i>${AD[i%6][0]}</i><div><b>${esc(Q.t)}</b><br><small>${esc(Q.s)}</small></div></div><p class="bktanya">${esc(Q.q)}</p><div class="iklan">${ord.map((k,n)=>`<button data-o="${k}" style="--d:${n*.1}s"><i>${ikon(Q.o[k][0])}</i><span>${esc(Q.o[k][0])}</span><em>Luncurkan 🚀</em></button>`).join('')}</div>`,
+  umpan:(i,Q,c,best,picks,tombol)=>{const n=c[1]===2?8:c[1]?3:0,me=heroOf(cur());setTimeout(()=>Au.sfx(c[1]===2?'win':c[1]?'coin':'lose'),60);
+   return atas(i,6,picks)+`<div class="ramai ${n?'':'sepi'}">${n?Array.from({length:n},(_,k)=>`<span style="animation-delay:${k*.12}s">${heroPic((me+1+k)%8)}</span>`).join(''):'<p>🦗 Sepi… tidak ada yang datang.</p>'}</div><h3 style="text-align:center">${c[1]===2?'🎉 Kampanye meledak! +80 penggemar':c[1]?'🙂 Lumayan, +40 penggemar':'😟 Kampanye gagal'}</h3><p style="text-align:center">${esc(c[2])}</p>${c[1]<2?`<p class="note"><b>Lebih baik:</b> ${esc(best[0])}</p>`:''}${tombol}`},
+  akhir:picks=>`<p style="text-align:center;font-size:22px;font-weight:900">👥 ${fans(picks)} penggemar tokomu</p>`}}
+function gayaBalai(){const W=[['Pak Darto, pemasok',3],['Bu Rina, pelanggan',1],['Pak Wahyu, nelayan',2],['Dimas, temanmu',4],['Mbak Lila, pekerjamu',6],['Pak RT',7],['Nek Asih',5]];
+ const percaya=p=>clamp(50+p.reduce((s,v)=>s+(v===2?8:v===1?2:-10),0),0,100);
+ const meter=p=>`<div class="percaya"><span>🤝 Kepercayaan warga</span><em><u style="width:${percaya(p)}%"></u></em><b>${percaya(p)}%</b></div>`;
+ const siapa=(i,muka)=>{const w=W[i%W.length];return `<div class="tamu ${muka||''}">${heroPic(w[1])}<b>${w[0]}</b></div>`};
+ return {tampil:(i,Q,ord,picks)=>meter(picks)+`<div class="sidang">${siapa(i)}<div class="kata"><b>${esc(Q.t)}</b><br>${esc(Q.s)}<br><strong>${esc(Q.q)}</strong></div></div><div class="jawab">${ord.map((k,n)=>`<button data-o="${k}" style="--d:${n*.12}s">💬 <span>${esc(Q.o[k][0])}</span></button>`).join('')}</div>`,
+  umpan:(i,Q,c,best,picks,tombol)=>{setTimeout(()=>Au.sfx(c[1]===2?'win':c[1]?'coin':'lose'),60);
+   return meter(picks)+`<div class="sidang">${siapa(i,c[1]===2?'senang':c[1]?'':'kecewa')}<div class="kata"><b>${c[1]===2?'😄 “Saya percaya padamu!”':c[1]?'🤔 “Hmm, lumayan.”':'😞 “Saya kecewa.”'}</b><br>${esc(c[2])}${c[1]<2?`<br><strong>Lebih baik:</strong> ${esc(best[0])}`:''}</div></div>${tombol}`},
+  akhir:meter}}
+function gayaBuku(qs){const catat=qs.filter(q=>q.t.startsWith('Catat transaksi: ')),IK=['📥','📤','🚫'],nm=['Pendapatan','Biaya usaha','Bukan keduanya'];
+ const teks=q=>q.t.replace('Catat transaksi: ','').replace(/\.$/,''),benar=q=>q.o.findIndex(x=>x[1]===2);
+ const buku=picks=>`<div class="bukukas">${nm.map((n,k)=>`<div><h4>${IK[k]} ${n}</h4>${catat.map((q,i)=>i<picks.length&&benar(q)===k?`<p class="${picks[i]===2?'ok':'bad'}">${picks[i]===2?'✓':'✗'} ${esc(teks(q))}</p>`:'').join('')}</div>`).join('')}</div>`;
+ const langkah=i=>`<div class="bkmaju">${qs.map((_,n)=>`<u class="${n<i?'on':n===i?'kini':''}"></u>`).join('')}</div>`;
+ return {tampil:(i,Q,ord,picks)=>{if(i<catat.length)return langkah(i)+`<div class="struk"><small>🧾 STRUK ${i+1}</small><b>${esc(teks(Q))}</b></div><p class="bktanya">Masukkan ke kolom mana?</p><div class="laci">${[0,1,2].map(k=>`<button data-o="${k}"><i>${IK[k]}</i>${nm[k]}</button>`).join('')}</div>${buku(picks)}`;
+   const hitung=/^Hitung laba/.test(Q.t);return langkah(i)+(hitung?`<div class="kalku"><small>${esc(Q.t)}</small><div>${Q.s.replace(/\.$/,'').split('; ').map(r=>{const m=r.match(/^(.*?)\s(Rp.*)$/);return m?`<p><span>${esc(m[1])}</span><b>${esc(m[2])}</b></p>`:`<p>${esc(r)}</p>`}).join('')}<p class="total"><span>LABA</span><b>?</b></p></div></div>`
+     :`<div class="obrol"><i>🧑‍🤝‍🧑</i><p><b>${esc(Q.t)}</b><br>${esc(Q.q)}</p></div>`)+`<div class="laci ${hitung?'':'tegak'}">${ord.map(k=>`<button data-o="${k}">${esc(Q.o[k][0])}</button>`).join('')}</div>`},
+  umpan:(i,Q,c,best,picks,tombol)=>`${langkah(i)}<div class="cap ${c[1]===2?'ok':c[1]?'cukup':'bad'}">${c[1]===2?'✓ TEPAT':c[1]?'HAMPIR':'✗ KELIRU'}</div><p style="text-align:center">${esc(c[2])}</p>${c[1]<2?`<p class="note"><b>Yang tepat:</b> ${esc(best[0])}</p>`:''}${i<catat.length?buku(picks):''}${tombol}`,
+  akhir:picks=>buku(picks)}}
 async function pembukuan(){const a=cur(),pr=a.prog;
  if(pr.hari<1){await say('Ruang Pembukuan','Buka Toko Kamu minimal satu hari dulu. Laporan keuangan disusun dari transaksi nyata.');return}
  if(!pr.bukuS)await say('Ruang Pembukuan','Mencatat uang dengan benar dimulai dari menggolongkan: apa yang pendapatan, apa yang biaya, dan apa yang bukan keduanya. Kita pakai transaksi dari hari terakhir tokomu.');pr.bukuS=pr.bukuS||{best:0};
- runQuiz({title:'Ruang Pembukuan: Laporan Keuangan',intro:'Golongkan transaksi hari terakhir tokomu, hitung labanya, lalu pahami gunanya laporan. Tuntas bila skor minimal 75% dari nilai penuh.',qs:qsBuku(a),pass:Math.ceil(qsBuku(a).length*2*.75),lvl:'L6',salt:6,ev:[6,'pembukuan'],
+ runQuiz({title:'Ruang Pembukuan: Laporan Keuangan',intro:'Golongkan transaksi hari terakhir tokomu, hitung labanya, lalu pahami gunanya laporan. Tuntas bila skor minimal 75% dari nilai penuh.',qs:qsBuku(a),pass:Math.ceil(qsBuku(a).length*2*.75),lvl:'L6',...gayaBuku(qsBuku(a)),salt:6,ev:[6,'pembukuan'],
   good:'Catatanmu rapi: kamu bisa membedakan pendapatan, biaya, dan modal, serta menghitung laba dengan benar.',weak:'Masih ada yang tertukar. Ulangi untuk melatih menggolongkan transaksi.',
   done:(sc,max,pass,first)=>{pr.bukuS.best=Math.max(pr.bukuS.best,sc);tpSet(6,pr.bukuS.best>=Math.ceil(max*.75)?2:1);if(first&&pass){pr.done.L6=true;gain({rep:1})}}})}
 async function balai(){const a=cur(),pr=a.prog;
  if(!pr.done.L3||pr.hari<1){await say('Balai Warga','Jalankan dulu usahamu satu hari. Etika diuji ketika kamu benar-benar berjualan.');return}
  if(!pr.balaiS)await say('Balai Warga','Warga memperhatikan cara usahamu berjalan: jujur pada pembeli, adil pada pekerja, dan peduli pada lingkungan. Hadapi enam dilema usaha.');pr.balaiS=pr.balaiS||{best:0};
- runQuiz({title:'Balai Warga: Etika dan Tanggung Jawab Sosial',intro:'Setiap dilema punya jawaban yang untung sesaat dan jawaban yang bertanggung jawab. Tuntas bila skor minimal 8 dari 12.',qs:qsBalai(a),pass:8,lvl:'L7',salt:7,ev:[7,'etika'],
+ runQuiz({title:'Balai Warga: Etika dan Tanggung Jawab Sosial',intro:'Setiap dilema punya jawaban yang untung sesaat dan jawaban yang bertanggung jawab. Tuntas bila skor minimal 8 dari 12.',qs:qsBalai(a),...gayaBalai(),pass:8,lvl:'L7',salt:7,ev:[7,'etika'],
   good:'Usahamu dipercaya warga karena jujur, adil, dan peduli.',weak:'Beberapa pilihan masih mengorbankan orang lain. Ulangi untuk melatih menimbang dampak.',
   done:(sc,max,pass,first)=>{pr.balaiS.best=Math.max(pr.balaiS.best,sc);tpSet(7,pr.balaiS.best>=8?2:1);if(first&&pass){pr.done.L7=true;gain({dampak:3,rep:1})}}})}
 async function ruangTim(){const a=cur(),pr=a.prog;
