@@ -1690,13 +1690,14 @@ function gayaPromo(){const AD=[['📱','Jangkau pelajar'],['⚓','Wisatawan derm
   umpan:(i,Q,c,best,picks,tombol)=>{const n=c[1]===2?8:c[1]?3:0,me=heroOf(cur());setTimeout(()=>Au.sfx(c[1]===2?'win':c[1]?'coin':'lose'),60);
    return atas(i,6,picks)+`<div class="ramai ${n?'':'sepi'}">${n?Array.from({length:n},(_,k)=>`<span style="animation-delay:${k*.12}s">${heroPic((me+1+k)%8)}</span>`).join(''):'<p>🦗 Sepi… tidak ada yang datang.</p>'}</div><h3 style="text-align:center">${c[1]===2?'🎉 Kampanye meledak! +80 penggemar':c[1]?'🙂 Lumayan, +40 penggemar':'😟 Kampanye gagal'}</h3><p style="text-align:center">${esc(c[2])}</p>${c[1]<2?`<p class="note"><b>Lebih baik:</b> ${esc(best[0])}</p>`:''}${tombol}`},
   akhir:picks=>`<p style="text-align:center;font-size:22px;font-weight:900">👥 ${fans(picks)} penggemar tokomu</p>`}}
-function gayaBalai(){const W=[['Pak Darto, pemasok',3],['Bu Rina, pelanggan',1],['Pak Wahyu, nelayan',2],['Dimas, temanmu',4],['Mbak Lila, pekerjamu',6],['Pak RT',7],['Nek Asih',5]];
+function gayaBalai(W0,label,puas,sedih){const W=W0||[['Pak Darto, pemasok',3],['Bu Rina, pelanggan',1],['Pak Wahyu, nelayan',2],['Dimas, temanmu',4],['Mbak Lila, pekerjamu',6],['Pak RT',7],['Nek Asih',5]];
+ label=label||'Kepercayaan warga';puas=puas||'Saya percaya padamu!';sedih=sedih||'Saya kecewa.';
  const percaya=p=>clamp(50+p.reduce((s,v)=>s+(v===2?8:v===1?2:-10),0),0,100);
- const meter=p=>`<div class="percaya"><span>🤝 Kepercayaan warga</span><em><u style="width:${percaya(p)}%"></u></em><b>${percaya(p)}%</b></div>`;
+ const meter=p=>`<div class="percaya"><span>🤝 ${label}</span><em><u style="width:${percaya(p)}%"></u></em><b>${percaya(p)}%</b></div>`;
  const siapa=(i,muka)=>{const w=W[i%W.length];return `<div class="tamu ${muka||''}">${heroPic(w[1])}<b>${w[0]}</b></div>`};
  return {tampil:(i,Q,ord,picks)=>meter(picks)+`<div class="sidang">${siapa(i)}<div class="kata"><b>${esc(Q.t)}</b><br>${esc(Q.s)}<br><strong>${esc(Q.q)}</strong></div></div><div class="jawab">${ord.map((k,n)=>`<button data-o="${k}" style="--d:${n*.12}s">💬 <span>${esc(Q.o[k][0])}</span></button>`).join('')}</div>`,
   umpan:(i,Q,c,best,picks,tombol)=>{setTimeout(()=>Au.sfx(c[1]===2?'win':c[1]?'coin':'lose'),60);
-   return meter(picks)+`<div class="sidang">${siapa(i,c[1]===2?'senang':c[1]?'':'kecewa')}<div class="kata"><b>${c[1]===2?'😄 “Saya percaya padamu!”':c[1]?'🤔 “Hmm, lumayan.”':'😞 “Saya kecewa.”'}</b><br>${esc(c[2])}${c[1]<2?`<br><strong>Lebih baik:</strong> ${esc(best[0])}`:''}</div></div>${tombol}`},
+   return meter(picks)+`<div class="sidang">${siapa(i,c[1]===2?'senang':c[1]?'':'kecewa')}<div class="kata"><b>${c[1]===2?`😄 “${puas}”`:c[1]?'🤔 “Hmm, lumayan.”':`😞 “${sedih}”`}</b><br>${esc(c[2])}${c[1]<2?`<br><strong>Lebih baik:</strong> ${esc(best[0])}`:''}</div></div>${tombol}`},
   akhir:meter}}
 function gayaBuku(qs){const catat=qs.filter(q=>q.t.startsWith('Catat transaksi: ')),IK=['📥','📤','🚫'],nm=['Pendapatan','Biaya usaha','Bukan keduanya'];
  const teks=q=>q.t.replace('Catat transaksi: ','').replace(/\.$/,''),benar=q=>q.o.findIndex(x=>x[1]===2);
@@ -1723,7 +1724,7 @@ async function ruangTim(){const a=cur(),pr=a.prog;
  if(!pr.done.L3){await say('Ruang Tim','Susun dulu rencana usahamu. Budaya kerja diuji saat tim punya sesuatu yang dikerjakan bersama.');return}
  const peran=(a.tim&&a.tim.peran)||ROLES[a.created%ROLES.length][0];
  if(!pr.timS)await say('Ruang Tim','Budaya kerja tim terlihat saat keadaan tidak mudah: integritas, kerja sama, dan profesionalisme.'+(G.team&&a.tim?'\nTim: '+a.tim.nama+'. Peranmu: '+peran+'.':'\nKamu bermain sendiri, jadi ini simulasi sebagai '+peran+'. Di Main Tim kamu juga melihat anggota timmu.'));pr.timS=pr.timS||{best:0};
- runQuiz({title:'Ruang Tim: Budaya Kerja',intro:'Peranmu: '+peran+'. Hadapi situasi tim dan pilih sikap yang membangun kepercayaan. Tuntas bila skor minimal 75% dari nilai penuh.',qs:qsTim(a,peran),pass:Math.ceil(qsTim(a,peran).length*2*.75),lvl:'L9',salt:9,ev:[9,'budaya'],
+ runQuiz({title:'Ruang Tim: Budaya Kerja',intro:'Peranmu: '+peran+'. Hadapi situasi tim dan pilih sikap yang membangun kepercayaan. Tuntas bila skor minimal 75% dari nilai penuh.',qs:qsTim(a,peran),...gayaBalai([['Sinta, Direktur',1],['Bayu, Keuangan',5],['Dinda, Pemasaran',4],['Raka, Operasional',2]],'Kekompakan tim','Aku jadi semangat!','Suasana tim jadi tidak enak.'),pass:Math.ceil(qsTim(a,peran).length*2*.75),lvl:'L9',salt:9,ev:[9,'budaya'],
   good:'Sikapmu menunjukkan integritas, kerja sama, dan profesionalisme.',weak:'Ada sikap yang masih merusak kepercayaan tim. Ulangi untuk melatih.',
   done:(sc,max,pass,first)=>{pr.timS.best=Math.max(pr.timS.best,sc);tpSet(9,pr.timS.best>=Math.ceil(max*.75)?2:1);if(first&&pass){pr.done.L9=true;gain({rep:2})}},
   extra:()=>'<div id="timBox"></div>',after:()=>{timBoard(a)}})}
