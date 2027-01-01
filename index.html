@@ -625,6 +625,13 @@ button.gbalas{cursor:pointer}button.gbalas:is(:hover,:focus-visible){border-colo
 .tamu.senang .hpic{animation:lompat .6s ease-in-out infinite alternate}.tamu.kecewa .hpic{filter:grayscale(.8);animation:goyang .6s}
 .kata{flex:1;padding:12px 18px;border:4px solid #3b1f10;border-radius:20px 20px 20px 4px;background:#fff;color:#13232c;line-height:1.5;animation:tempel .3s}
 .jawab{display:grid;gap:10px}.jawab button{display:flex;gap:10px;margin-left:40px;padding:10px 16px;border:3px solid #1d6f86;border-radius:20px 20px 4px 20px;background:#e3f6fb;color:#13232c;text-align:left;font:700 15px "Trebuchet MS",sans-serif;cursor:pointer;animation:tempel .3s var(--d) backwards}.jawab button:is(:hover,:focus-visible){background:#ffe9a3;border-color:#3b1f10}
+.buka{display:flex;gap:14px;align-items:flex-end;margin-bottom:12px}.bkpemain{display:flex}.bkpemain .hpic{width:84px;animation:napas 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.bkinfo{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.bkinfo span{padding:6px 14px;border-radius:99px;background:#10394b;color:#fff;font-weight:700}
+@media (max-height:520px){
+.grun{position:static}.gscene{height:72px}.gscene .gkru .hpic{width:46px}
+.tvlayar{height:52px}.tvlayar canvas{height:52px}.tvlayar i{font-size:36px}.tvatas{padding:1px 10px;font-size:13px}.tvjudul{font-size:15px;padding:3px 10px}.tvticker{padding:1px 0;font-size:13px}
+.gram{margin-top:6px;padding:6px}.ghd span{margin-bottom:0;font-size:13px}.gbalas{margin-top:4px;padding:3px 10px;font-size:13px}.gbalas .hpic{width:26px}
+}
 </style>
 </head>
 <body>
@@ -1305,6 +1312,12 @@ function jejak(c,cx,cy,p){const tx=v=>Math.floor(v/TS),s=tx(G.y)*MW+tx(G.x),g=tx
   for(;d<lalu+len&&d<420;d+=30){const f=(d-lalu)/len;c.save();c.translate(ax+(bx-ax)*f-cx,ay+(by-ay)*f-cy);c.rotate(Math.atan2(by-ay,bx-ax));c.beginPath();c.moveTo(-5,-8);c.lineTo(4,0);c.lineTo(-5,8);c.strokeStyle='#3b1f10';c.lineWidth=8;c.stroke();c.strokeStyle='#ffe04d';c.lineWidth=4;c.stroke();c.restore()}
   lalu+=len}
  c.restore()}
+function statusRumah(c,cx,cy){const a=cur();if(!a)return;const p=a.prog,d=p.done,jualan=d.L3&&(p.hari||0)>=1;
+ const ATUR=[[/^pasar/i,d.L1&&p.masalah.length>=3,p.peluang],[/rencana/i,p.peluang,d.L3],[/gudang/i,d.L3,d.L4],[/toko/i,d.L3&&d.L4,0],[/promosi/i,d.L3,d.L5],[/pembukuan/i,jualan,d.L6],[/balai/i,jualan,d.L7],[/berita/i,d.L4&&(p.hari||0)>=1,d.L8],[/tim/i,d.L3,d.L9]];
+ c.save();c.font='900 13px "Trebuchet MS",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+ BLD.forEach(b=>{const r=ATUR.find(r=>r[0].test(b.name));if(!r)return;const x=(b.x+b.w/2)*TS-cx,y=(b.y+b.h)*TS-cy+14;if(x<-80||x>W+80||y<0||y>H+20)return;
+  const [t,w]=!r[1]?['🔒 Terkunci','#4a5560']:r[2]?['✓ Selesai','#2e8b3a']:['★ Bisa dikunjungi','#c26a00'],l=c.measureText(t).width+18;
+  c.fillStyle=w;c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.roundRect(x-l/2,y-11,l,22,11);c.fill();c.stroke();c.fillStyle='#fff';c.fillText(t,x,y+1)});c.restore()}
 function penanda(c,cx,cy,ob){const a=cur(),t=G.t,k=S<.75?1.35:1,diam=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!ob||!ob.pt)return;const p=ob.pt,px=p.x-cx,py=p.y-cy;if(a&&Object.keys(a.prog.done||{}).length<4)jejak(c,cx,cy,p);c.save();
  if(a&&a.prog.done.L1&&a.prog.masalah.length<3)G.npcs.forEach(n=>{if(n.mas&&!a.prog.masalah.includes(n.mas)&&Math.hypot(n.x-p.x,n.y-p.y)>4)gelembung(c,n.x-cx,n.y-cy-96,11*k,'?','#2b8fc0')});
  if(px>-20&&px<W+20&&py>0&&py<H+40){const d=diam?0:(t*.9)%1;
@@ -1354,6 +1367,7 @@ function drawGame(){const c=ctx,cx=Math.round(G.cam.x),cy=Math.round(G.cam.y),t=
  if(a){c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.6)';c.strokeText(a.nama,G.x-cx,G.y-cy-62);c.fillStyle='#ffd45e';c.fillText(a.nama,G.x-cx,G.y-cy-62)}
  // vinyet halus
  const g=c.createRadialGradient(W/2,H/2,H*.55,W/2,H/2,H*1.0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,10,20,.28)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ statusRumah(c,cx,cy);
  // penanda tujuan
  penanda(c,cx,cy,ob);
  updateObj(ob)}
@@ -1642,7 +1656,8 @@ function runQuiz(o){const a=cur(),seed=a.created%9973,qs=o.qs;let sc=0,picks=[];
   mBody.querySelector('#qEnd').onclick=closeModal;mBody.querySelector('#qAg').onclick=()=>{sc=0;picks=[];q(0)};
   if(o.after)o.after(sc,max,pass)};
  openModal(o.title,'',()=>{});modal.querySelector('.panel').classList.add('wide');
- mBody.innerHTML=head(-1)+`<div class="note" style="margin:0 0 14px">${esc(o.intro)}</div><div class="row" style="justify-content:flex-start"><button class="btn gold small" id="qStart">Mulai</button></div>`;
+ mBody.innerHTML=`<div class="buka"><div class="bkpemain">${heroPic(heroOf(a))}${heroPic((heroOf(a)+3)%8)}</div><div class="kata">${esc(o.intro)}</div></div>
+  <div class="bkinfo"><span>📋 ${o.qs.length} tantangan</span><span>🎯 Lulus ${o.pass} dari ${o.qs.length*2}</span><span>${a.prog.done[o.lvl]?'✅ Sudah tuntas, main ulang boleh':'🎁 Belum tuntas'}</span></div><button class="btn gold grun" id="qStart">▶ Mulai</button>`;
  mBody.querySelector('#qStart').onclick=()=>q(0)}
 const prodOf=a=>BIDANG[a.bidang].produk;
 function qsPromo(a){const P=prodOf(a);return [
